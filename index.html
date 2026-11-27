@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="UP Sankalp: a content-led youth volunteering platform for Uttar Pradesh. Clickable prototype.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>UP Sankalp Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a guided story panel beside a live phone. The phone is the product; the panel is the pitch. */
+:root{
+  --bg:#E8E9F1; --panel:#F7F7FB; --surface:#FFFFFF; --surface-2:#F1F2F8; --surface-3:#E6E8F3;
+  --ink:#17183A; --muted:#5B5E7E; --line:#DCDEEA;
+  --marigold:#F4A417; --marigold-ink:#231700; --marigold-soft:#FDEFD2; --marigold-text:#9A5B00;
+  --indigo:#3A3AA8; --indigo-soft:#E3E3F8;
+  --teal:#0B7F73; --teal-soft:#DCF2EE; --rose:#C23B4E; --rose-soft:#FBE3E6;
+  --bezel:#101124; --on-media:#FFFFFF; --on-media-dim:rgba(255,255,255,.78); --glass:rgba(255,255,255,.16); --scrim:rgba(12,12,32,.5);
+  --g-edu:linear-gradient(165deg,#2E2A86 0%,#6B3AA0 55%,#E08A3A 100%);
+  --g-env:linear-gradient(165deg,#0C4F57 0%,#11806F 55%,#8CC46B 100%);
+  --g-hlt:linear-gradient(165deg,#5A1630 0%,#B0304A 55%,#F08A5D 100%);
+  --g-str:linear-gradient(165deg,#22305E 0%,#3B5BA8 55%,#5FC1C9 100%);
+  --g-rel:linear-gradient(165deg,#1F2A3A 0%,#2F5D8A 60%,#7FB0D8 100%);
+  --av1:#E5A11A; --av2:#3A6FD8; --av3:#13907F; --av4:#C2475D; --av5:#7A4BC2;
+  --font-display:'Baloo 2','Mukta',system-ui,sans-serif;
+  --font-body:'Mukta','Baloo 2',system-ui,-apple-system,sans-serif;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B0C1A; --panel:#13142A; --surface:#15162B; --surface-2:#1E1F3B; --surface-3:#282A4C;
+  --ink:#ECEDF8; --muted:#A2A5C4; --line:#2B2D4A;
+  --marigold:#F6B23A; --marigold-soft:#3A2C10; --marigold-text:#F6C267;
+  --indigo:#9C9CF2; --indigo-soft:#262658;
+  --teal:#3BC0AF; --teal-soft:#123532; --rose:#F07386; --rose-soft:#3A1A22;
+  --bezel:#000000; --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0B0C1A; --panel:#13142A; --surface:#15162B; --surface-2:#1E1F3B; --surface-3:#282A4C;
+  --ink:#ECEDF8; --muted:#A2A5C4; --line:#2B2D4A;
+  --marigold:#F6B23A; --marigold-soft:#3A2C10; --marigold-text:#F6C267;
+  --indigo:#9C9CF2; --indigo-soft:#262658;
+  --teal:#3BC0AF; --teal-soft:#123532; --rose:#F07386; --rose-soft:#3A1A22;
+  --bezel:#000000; --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.ic{flex:none;display:block}
+
+/* ---------- Explainer page ---------- */
+.seg{display:inline-flex;background:var(--surface-3);border-radius:999px;padding:3px;border:0}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.dot.vis{background:var(--marigold)}.dot.trust{background:var(--indigo)}.dot.proof{background:var(--teal)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);color:var(--muted)}
+.tag.vis{background:var(--marigold-soft);color:var(--marigold-text);border-color:transparent}
+.tag.trust{background:var(--indigo-soft);color:var(--indigo);border-color:transparent}
+.tag.proof{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.wrap{max-width:1080px;margin:0 auto}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar .bname{font-size:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:44px 56px}
+.hero h1{font-size:clamp(38px,6.2vw,66px);font-weight:800;letter-spacing:-.02em;line-height:.98}
+.hero h1 em{font-style:normal;color:var(--marigold-text)}
+.lede{font-size:18px;color:var(--muted);max-width:54ch;margin-top:18px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn.big{padding:13px 20px;font-size:16px;border-radius:14px}
+.btn.mari{background:var(--marigold);color:var(--marigold-ink);border-color:var(--marigold);flex:none}
+.fan{position:relative;height:360px;max-width:420px;width:100%;justify-self:center}
+.fanc{position:absolute;top:34px;width:44%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;color:var(--on-media);padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-shadow:0 20px 40px -18px rgba(20,20,60,.5);font-family:var(--font-display);font-weight:800;font-size:16px;line-height:1.1}
+.fanc > *:not(.art){position:relative}
+.fanc small{font-family:var(--font-body);font-weight:600;font-size:11.5px;color:var(--on-media-dim)}
+.fanc .pj{background:var(--marigold);color:var(--marigold-ink);border-radius:8px;padding:5px 8px;font-size:13px;text-align:center}
+.fanc.a{left:0;transform:rotate(-8deg)}.fanc.b{left:28%;top:0;z-index:2}.fanc.c{right:0;transform:rotate(8deg)}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding-block:28px 36px}.fan{height:300px}}
+.blk{padding-block:44px;border-top:1px solid var(--line)}
+.blk-head{max-width:64ch;margin-bottom:24px;display:flex;flex-direction:column;gap:8px}
+.blk-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.01em}
+.blk-head p{color:var(--muted);font-size:16px}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.need{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.need .n{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--muted)}
+.need b{font-size:15.5px;line-height:1.3}
+.roots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.root{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.root h3{font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}
+.root h3 .dot{width:12px;height:12px}
+.root p{color:var(--muted);font-size:14.5px}
+.callout{margin-top:16px;background:var(--ink);color:var(--surface);border-radius:18px;padding:16px 20px;font-size:15.5px;display:flex;gap:12px;align-items:flex-start}
+.callout .ic{color:var(--marigold);margin-top:2px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.layer{border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.layer .lh{position:relative;color:var(--on-media);padding:18px 18px 16px;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;overflow:hidden}
+.layer .lh > *:not(.art){position:relative}
+.layer .lh small{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--on-media-dim)}
+.layer .lh h3{font-size:28px;font-weight:800}
+.layer .lb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.layer .lb > p{color:var(--muted);font-size:14.5px}
+.layer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.layer li{display:flex;gap:8px;font-size:14.5px;align-items:flex-start}
+.layer li .ic{color:var(--teal);margin-top:2px}
+.layer .tags{margin-top:auto}
+@media (max-width:820px){.roots,.layers{grid-template-columns:minmax(0,1fr)}}
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.jstep{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.jstep .top{display:flex;align-items:center;gap:8px}
+.jstep .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:13px;background:var(--marigold);color:var(--marigold-ink);flex:none}
+.jstep .who{font-size:12px;font-weight:700;color:var(--muted)}
+.jstep b{font-size:15px;line-height:1.25}
+.jstep p{font-size:13.5px;color:var(--muted)}
+.loopbig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ln{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ln .ic{color:var(--marigold-text)}
+.ln b{font-family:var(--font-display);font-size:20px;font-weight:800}
+.ln p{font-size:14px;color:var(--muted)}
+@media (max-width:820px){.loopbig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.try{padding-block:48px 24px;border-top:1px solid var(--line)}
+.try-grid{display:grid;grid-template-columns:minmax(0,340px) auto;gap:48px;justify-content:center;align-items:start}
+@media (max-width:880px){.try-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}.tips{order:2;width:100%;max-width:440px}}
+.tips{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tips h2{font-size:32px;font-weight:800}
+.tiplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tip{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.tip .tk{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.tip.done .tk{background:var(--teal);border-color:var(--teal);color:var(--surface)}
+.tip.done b{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.tip b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.tip small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.g-note{font-size:12.5px;color:var(--muted)}
+.foot{padding-block:24px 8px;text-align:center;color:var(--muted);font-size:13px}
+/* login */
+.login-hero{position:relative;color:var(--on-media);padding:16px 22px 26px;display:flex;flex-direction:column;gap:8px;min-height:270px;overflow:hidden}
+.login-hero > *:not(.art){position:relative}
+.lh-top{display:flex;align-items:center;margin-bottom:auto}
+.login-hero h2{font-size:38px;font-weight:800;line-height:1}
+.login-hero p{font-size:16px;color:var(--on-media-dim);max-width:30ch}
+.login-form{padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px}
+.field label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.field input{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font:inherit;font-size:17px;font-weight:600;padding:0 14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.otp{display:flex;gap:10px}
+.otp span{flex:1;height:54px;border-radius:12px;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--font-display);font-size:26px;font-weight:800;background:var(--surface-2)}
+.otp span.f{border-color:var(--marigold);background:var(--marigold-soft);animation:fade .2s}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.greet{padding:0 16px 12px;display:flex;flex-direction:column}
+.greet b{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1.15}
+.greet small{color:var(--muted);font-size:13.5px}
+
+/* ---------- Device ---------- */
+.device{width:392px;max-width:100%;height:min(830px,calc(100svh - 56px));min-height:660px;background:var(--bezel);border-radius:50px;padding:11px;
+  box-shadow:0 30px 60px -20px rgba(20,20,60,.35),0 0 0 1px rgba(255,255,255,.06) inset;position:sticky;top:28px}
+@media (max-width:880px){.device{position:relative;top:0}}
+@media (max-width:440px){.device{width:100%;padding:0;background:none;box-shadow:none;border-radius:0;height:calc(100svh - 40px);min-height:600px}.screen{border-radius:24px;border:1px solid var(--line)}}
+.screen{position:relative;height:100%;border-radius:40px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;isolation:isolate}
+.statusbar{height:38px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.statusbar .sig{display:flex;gap:5px;align-items:center}
+.appbar{flex:none;display:flex;align-items:center;gap:8px;padding:2px 14px 10px 16px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--marigold);display:grid;place-items:center;color:var(--marigold-ink);flex:none}
+.bname{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.spacer{flex:1}
+.lang{display:inline-flex;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:2px;font-size:12px;font-weight:700}
+.lang span{padding:3px 8px;border-radius:999px;color:var(--muted)}
+.lang span.on{background:var(--ink);color:var(--surface)}
+.persona{border:0;background:none;padding:0;display:flex;align-items:center;gap:4px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none;font-family:var(--font-display)}
+.av.sm{width:24px;height:24px;font-size:10px}
+.av.lg{width:56px;height:56px;font-size:20px}
+.av-stack{display:flex}.av-stack .av{border:2px solid var(--surface);margin-left:-8px}.av-stack .av:first-child{margin-left:0}
+.content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+.content.snap{scroll-snap-type:y proximity;scroll-padding-top:8px}
+.tabbar{flex:none;display:flex;border-top:1px solid var(--line);padding:6px 6px 16px;background:var(--surface)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted);background:none;border:0;padding:6px 0 0}
+.tab.on{color:var(--ink)}
+.tab.on .ic{color:var(--marigold)}
+.tab .pip{width:4px;height:4px;border-radius:50%;background:transparent}
+.tab.on .pip{background:var(--marigold)}
+
+/* ---------- Feed ---------- */
+.stories{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.sb{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:66px;flex:none}
+.sb .ring{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(var(--marigold),var(--rose),var(--marigold))}
+.sb .ring.seen{background:var(--line)}
+.sb .in{width:100%;height:100%;border-radius:50%;border:3px solid var(--surface);display:grid;place-items:center;color:var(--on-media);font-family:var(--font-display);font-weight:800;font-size:12px;line-height:1;text-align:center;padding:4px}
+.sb small{font-size:11px;font-weight:600;color:var(--muted);text-align:center;line-height:1.2;max-width:66px}
+.sec-label{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.c-edu{background:var(--g-edu)}.c-env{background:var(--g-env)}.c-hlt{background:var(--g-hlt)}.c-str{background:var(--g-str)}.c-rel{background:var(--g-rel)}
+.reel{position:relative;height:500px;margin:0 12px 14px;border-radius:var(--r-lg);overflow:hidden;color:var(--on-media);scroll-snap-align:start;display:flex;flex-direction:column}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.reel .top{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px 14px 0}
+.prog{display:flex;gap:4px}.prog i{flex:1;height:3px;border-radius:2px;background:var(--glass);overflow:hidden;position:relative}
+.prog i.fill::after{content:"";position:absolute;inset:0;background:var(--on-media);transform-origin:left;animation:prog 6s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--glass);backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:5px}
+.chip.hot{background:var(--marigold);color:var(--marigold-ink)}
+.chip.new{background:var(--on-media);color:var(--ink)}
+.side{position:absolute;right:10px;top:42%;display:flex;flex-direction:column;gap:16px;align-items:center;font-size:11.5px;font-weight:600}
+.side div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.vtick{width:16px;height:16px;border-radius:50%;background:var(--teal);color:var(--on-media);display:grid;place-items:center}
+.reel .meta{font-size:14px}
+.reel .why{align-self:flex-start;padding:6px 10px;border-radius:999px;font-weight:600}
+.reel .body{position:relative;margin-top:auto;padding:90px 16px 16px;gap:10px;background:linear-gradient(to top,rgba(8,8,24,.78) 0%,rgba(8,8,24,.55) 60%,transparent);display:flex;flex-direction:column;gap:8px}
+.orgline{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.verified{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--on-media);background:rgba(11,127,115,.85);padding:1px 7px 1px 4px;border-radius:999px}
+.reel h3{font-size:28px;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--on-media-dim)}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.skills{display:flex;flex-wrap:wrap;gap:5px}
+.sk{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.35)}
+.sk.match{background:var(--marigold);color:var(--marigold-ink);border-color:var(--marigold)}
+.why{display:flex;gap:7px;align-items:flex-start;background:rgba(255,255,255,.13);backdrop-filter:blur(8px);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.35}
+.why b{font-weight:700;color:var(--marigold)}
+.why .ic{margin-top:1px;color:var(--marigold)}
+.friends{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--on-media-dim)}
+.friends .av{border-color:transparent;width:22px;height:22px;font-size:9px}
+.row-b{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.left{font-size:12.5px;font-weight:700;white-space:nowrap}
+.join{min-height:48px;padding:6px 12px;line-height:1.15;text-align:center;width:100%;border:0;border-radius:var(--r-md);background:var(--marigold);color:var(--marigold-ink);font-family:var(--font-display);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.join:active{transform:scale(.98)}
+.join.done{background:var(--on-media);color:var(--ink)}
+.end{padding:8px 16px 24px;text-align:center;color:var(--muted);font-size:13px}
+
+/* ---------- Generic screen pieces ---------- */
+.pad{padding:4px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.title{display:flex;flex-direction:column;gap:2px}
+.title h2{font-size:24px;font-weight:800}
+.title p{color:var(--muted);font-size:14px}
+.card{background:var(--surface-2);border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h4{font-size:16px;font-weight:700}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ai-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);padding:2px 8px;border-radius:999px}
+.cta{height:50px;width:100%;border:0;border-radius:var(--r-md);background:var(--marigold);color:var(--marigold-ink);font-family:var(--font-display);font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.cta.ink{background:var(--ink);color:var(--surface)}
+.cta.ghost{background:var(--surface-2);color:var(--ink)}
+.cta:disabled{opacity:.5;cursor:default}
+.mini{font-size:13px;color:var(--muted)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0;padding-top:2px}
+.li .grow{flex:1;min-width:0}
+.li b{display:block;font-size:14.5px;font-weight:600}
+.li small{display:block;font-size:12.5px;color:var(--muted)}
+.pill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.pill.ok{background:var(--teal-soft);color:var(--teal)}
+.pill.warn{background:var(--marigold-soft);color:var(--marigold-text)}
+.pill.bad{background:var(--rose-soft);color:var(--rose)}
+.pill.info{background:var(--indigo-soft);color:var(--indigo)}
+.bar{height:7px;border-radius:4px;background:var(--surface-3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--marigold)}
+.bar i.t{background:var(--teal)}
+.sbtn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.sbtn.go{background:var(--teal);border-color:var(--teal);color:var(--surface)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:60px 24px;color:var(--muted)}
+.empty .ic{color:var(--marigold)}
+.empty h3{color:var(--ink);font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px}
+.stat b{display:block;font-family:var(--font-display);font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{font-size:12px;color:var(--muted);line-height:1.25;display:block}
+
+/* sheet & overlays */
+.sheet-wrap{position:absolute;inset:0;background:var(--scrim);display:flex;align-items:flex-end;z-index:30;animation:fade .2s}
+.sheet{background:var(--surface);width:100%;border-radius:26px 26px 0 0;padding:10px 18px 22px;max-height:88%;overflow-y:auto;display:flex;flex-direction:column;gap:14px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.handle{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 2px}
+@keyframes up{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.score{display:flex;gap:12px;align-items:center}
+.ring{--p:92;width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--marigold) calc(var(--p)*1%),var(--surface-3) 0);display:grid;place-items:center;flex:none}
+.ring span{width:48px;height:48px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:19px}
+.factor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:13.5px}
+.factor .bar{grid-column:1/-1}
+.factor em{font-style:normal;color:var(--muted);font-size:12.5px}
+.roles{display:flex;flex-direction:column;gap:6px}
+.role{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);text-align:left;width:100%}
+.role.on{border-color:var(--marigold);background:var(--marigold-soft)}
+.role .rad{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.role.on .rad{border:5px solid var(--marigold)}
+.role:disabled{opacity:.5}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);background:var(--surface-2);padding:10px 12px;border-radius:12px}
+.toast{position:absolute;left:14px;right:14px;bottom:86px;z-index:50;background:var(--ink);color:var(--surface);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .25s}
+.toast .ic{color:var(--marigold)}
+.story-ov{position:absolute;inset:0;z-index:40;color:var(--on-media);display:flex;flex-direction:column;padding:48px 16px 22px;gap:12px;animation:fade .2s}
+.story-ov .x{position:absolute;top:52px;right:14px;border:0;background:var(--glass);color:var(--on-media);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.story-ov h3{font-size:30px;font-weight:800;margin-top:auto}
+.count{font-family:var(--font-display);font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+
+/* squad */
+.mem{display:flex;align-items:center;gap:10px}
+.balance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.balance div{background:var(--surface);border-radius:12px;padding:8px 4px}
+.balance b{display:block;font-family:var(--font-display);font-size:19px;font-weight:800}
+.balance small{font-size:11.5px;color:var(--muted);line-height:1.2;display:block}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{display:flex;gap:8px;align-items:flex-end}
+.msg p{background:var(--surface);border-radius:14px 14px 14px 4px;padding:8px 11px;font-size:13.5px;max-width:80%}
+.msg.me{flex-direction:row-reverse}
+.msg.me p{background:var(--marigold-soft);border-radius:14px 14px 4px 14px}
+.notif{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.notif .mark{width:34px;height:34px}
+
+/* check-in */
+.finder{position:relative;aspect-ratio:1;max-width:100%;border-radius:22px;background:#0E0F22;overflow:hidden;display:grid;place-items:center}
+.finder .qr{width:46%;aspect-ratio:1;background:
+  conic-gradient(from 90deg at 2px 2px,transparent 90deg,#fff 0) 0 0/12.5% 12.5%;opacity:.9;border-radius:4px;filter:contrast(1.2)}
+.finder .corner{position:absolute;width:34px;height:34px;border:4px solid var(--marigold)}
+.c1{top:18%;left:18%;border-right:0!important;border-bottom:0!important;border-radius:10px 0 0 0}
+.c2{top:18%;right:18%;border-left:0!important;border-bottom:0!important;border-radius:0 10px 0 0}
+.c3{bottom:18%;left:18%;border-right:0!important;border-top:0!important;border-radius:0 0 0 10px}
+.c4{bottom:18%;right:18%;border-left:0!important;border-top:0!important;border-radius:0 0 10px 0}
+.scanline{position:absolute;left:18%;right:18%;height:3px;background:var(--marigold);box-shadow:0 0 16px var(--marigold);top:20%;animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:80%}}
+.finder .ok{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,127,115,.88);color:#fff;text-align:center;animation:fade .3s}
+.finder .ok div{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--font-display);font-size:22px;font-weight:800}
+
+/* story */
+.q{display:flex;flex-direction:column;gap:5px}
+.q label{font-size:13px;font-weight:700}
+.q textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px;resize:none;min-height:46px}
+.post{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.post-head{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.post-head b{font-size:14px}
+.post-head small{display:block;font-size:12px;color:var(--muted)}
+.impact{position:relative;aspect-ratio:4/3.2;color:var(--on-media);padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.impact .art{position:absolute;inset:0;width:100%;height:100%}
+.impact > *{position:relative}
+.impact .big{font-family:var(--font-display);font-weight:800;font-size:46px;line-height:.95;font-variant-numeric:tabular-nums}
+.impact .row{display:flex;gap:16px;flex-wrap:wrap}
+.impact .row div{display:flex;flex-direction:column}
+.impact .row b{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1}
+.impact .row small{font-size:12px;color:var(--on-media-dim)}
+.stamp{position:absolute;top:14px;right:14px;transform:rotate(8deg);border:2.5px solid var(--on-media);border-radius:10px;padding:3px 9px;font-family:var(--font-display);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:4px;background:rgba(11,127,115,.75)}
+.stamp.pend{background:rgba(35,23,0,.45);border-style:dashed}
+.caption{padding:10px 12px 12px;font-size:14px;line-height:1.45;white-space:pre-wrap;min-height:48px}
+.cursor::after{content:"";display:inline-block;width:2px;height:1em;background:var(--marigold);vertical-align:-2px;margin-left:1px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.trail{display:flex;flex-direction:column;gap:8px}
+.trail div{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--teal-soft);color:var(--teal)}
+.tick.wait{background:var(--marigold-soft);color:var(--marigold-text)}
+
+/* organiser */
+.rec{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 14px;background:var(--surface-2);border-radius:var(--r-lg)}
+.micbtn{width:86px;height:86px;border-radius:50%;border:0;background:var(--marigold);color:var(--marigold-ink);display:grid;place-items:center;box-shadow:0 0 0 8px var(--marigold-soft)}
+.micbtn.live{background:var(--rose);color:#fff;box-shadow:0 0 0 8px var(--rose-soft);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 16px var(--rose-soft)}}
+.wave{display:flex;gap:3px;align-items:center;height:36px}
+.wave i{width:4px;border-radius:2px;background:var(--rose);animation:wv .9s ease-in-out infinite alternate}
+@keyframes wv{from{height:6px}to{height:34px}}
+.transcript{font-size:14px;line-height:1.5;background:var(--surface);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.gensteps{display:flex;flex-direction:column;gap:8px}
+.gensteps div{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.gensteps div.on{color:var(--ink);font-weight:600}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--surface-3);border-top-color:var(--indigo);animation:sp .7s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mini-reel{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:stretch}
+.mini-reel .thumb{position:relative;border-radius:14px;overflow:hidden;color:var(--on-media);aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-family:var(--font-display);font-weight:800;font-size:13px;line-height:1.1}
+.mini-reel .thumb .art{position:absolute;inset:0;width:100%;height:100%}
+.mini-reel .thumb > span{position:relative}
+.kv{display:flex;flex-direction:column;gap:6px;font-size:13.5px;min-width:0}
+.kv div{display:flex;flex-direction:column}
+.kv small{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.rolechips{display:flex;flex-wrap:wrap;gap:6px}
+.rc{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.rc b{color:var(--marigold-text)}
+.banner{display:flex;gap:10px;align-items:center;background:var(--indigo-soft);color:var(--indigo);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center;font-size:11.5px;font-weight:700}
+.loop div{background:var(--surface);border-radius:10px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.loop div.on{background:var(--marigold-soft);color:var(--marigold-text)}
+.linkrow{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px}
+.linkrow code{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+
+<div class="wrap" id="page"></div>
+<section class="try wrap" id="try"><div class="try-grid"><aside class="tips" id="tips"></aside><div class="device"><div class="screen" id="phone"></div></div></div></section>
+<p class="foot wrap">UP Sankalp · Prototype for case competition use. People, organisations and numbers are illustrative.</p>
+
+<script>
+const S={lang:'en',role:'vol',screen:'login',loggedIn:false,otp:'none',otpN:0,published:true,joined:false,others:[],sheet:null,pick:'poster',story:null,
+  checkedIn:false,scanning:false,draft:'none',posted:false,verified:false,rec:'idle',recT:0,gen:'idle',genStep:0,
+  friendJoined:false,nudged:false,flagged:false,step:0,toast:null};
+const tr=(en,hi)=>S.lang==='hi'?hi:en;
+const L=a=>Array.isArray(a)?(S.lang==='hi'?a[1]:a[0]):a;
+let timers=[];const later=(f,ms)=>{const id=setTimeout(f,ms);timers.push(id);return id};const every=(f,ms)=>{const id=setInterval(f,ms);timers.push(id);return id};
+const clearTimers=()=>{timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers=[]};
+
+const P={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>',
+ qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20.5h.01M17 20.5h4v-3"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+ award:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ chart:'<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+ heart:'<path d="M12 20s-7.5-4.6-9-9.5C2 6.9 4.5 4 7.6 4c1.9 0 3.4 1 4.4 2.5C13 5 14.5 4 16.4 4 19.5 4 22 6.9 21 10.5 19.5 15.4 12 20 12 20z"/>',
+ save:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ share:'<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5"/>',
+ alert:'<path d="M12 3l10 18H2zM12 10v5M12 18v.01"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+ gps:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>',
+ sig:'<path d="M3 18h2M8 15v3M13 11v7M18 6v12" stroke-width="2.4"/>',
+ play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+ flame:'<path d="M12 3c3.2 4 4.3 6.6 4.3 8.7a4.3 4.3 0 0 1-8.6 0C7.7 9.6 8.8 7 12 3z" fill="currentColor" stroke="none"/><path d="M5 19h14" stroke-width="2.4"/>',
+ send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+};
+const ic=(n,s=20,sw=1.8)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const AVC={AV:'--av1',RK:'--av2',SR:'--av3',KS:'--av4',MY:'--av5',RG:'--av5',NM:'--av3',AS:'--av2',PT:'--av5',VK:'--av1',GG:'--av3',SS:'--av5',JD:'--av4'};
+const av=(i,cls='')=>`<span class="av ${cls}" style="background:var(${AVC[i]||'--av2'})">${i}</span>`;
+
+function art(k){
+  const w='rgba(255,255,255,';
+  if(k==='edu')return `<svg class="art" viewBox="0 0 300 548" preserveAspectRatio="xMidYMid slice"><text x="150" y="250" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="300" fill="${w}.13)">अ</text><g fill="${w}.12)"><rect x="40" y="70" width="70" height="14" rx="4"/><rect x="48" y="88" width="62" height="14" rx="4"/><rect x="36" y="106" width="76" height="14" rx="4"/></g><circle cx="250" cy="90" r="40" fill="${w}.10)"/><text x="214" y="420" font-family="Baloo 2, sans-serif" font-weight="800" font-size="90" fill="${w}.10)">ABC</text></svg>`;
+  if(k==='env')return `<svg class="art" viewBox="0 0 300 548" preserveAspectRatio="xMidYMid slice"><circle cx="220" cy="110" r="54" fill="${w}.16)"/>${[200,240,280,320].map((y,i)=>`<path d="M-10 ${y} q40 -22 80 0 t80 0 t80 0 t80 0" stroke="${w}${.22-i*.04})" stroke-width="10" fill="none"/>`).join('')}<path d="M60 170 l26 -60 l26 60z" fill="${w}.10)"/></svg>`;
+  if(k==='hlt')return `<svg class="art" viewBox="0 0 300 548" preserveAspectRatio="xMidYMid slice"><path d="M150 60 C210 150 240 200 240 250 a90 90 0 0 1 -180 0 C60 200 90 150 150 60z" fill="${w}.14)"/><path d="M135 230h30M150 215v30" stroke="${w}.35)" stroke-width="8" stroke-linecap="round"/></svg>`;
+  if(k==='str')return `<svg class="art" viewBox="0 0 300 548" preserveAspectRatio="xMidYMid slice"><rect x="30" y="80" width="170" height="100" rx="26" fill="${w}.14)"/><path d="M70 180 l-10 34 l40 -34z" fill="${w}.14)"/><text x="58" y="148" font-family="Baloo 2, sans-serif" font-weight="800" font-size="48" fill="${w}.4)">Hello!</text><rect x="120" y="210" width="150" height="84" rx="24" fill="${w}.10)"/><text x="140" y="265" font-family="Baloo 2, sans-serif" font-weight="800" font-size="36" fill="${w}.32)">नमस्ते</text></svg>`;
+  return `<svg class="art" viewBox="0 0 300 548" preserveAspectRatio="xMidYMid slice"><g fill="${w}.13)"><rect x="40" y="120" width="90" height="70" rx="6"/><rect x="140" y="120" width="90" height="70" rx="6"/><rect x="90" y="50" width="90" height="70" rx="6"/></g></svg>`;
+}
+
+const PROJ=[
+ {id:'p1',cls:'c-edu',art:'edu',cause:['Education','शिक्षा'],title:['Saturday Reading Drive','शनिवार रीडिंग ड्राइव'],org:['Akshar Seva Trust','अक्षर सेवा ट्रस्ट'],oi:'RK',place:['Aliganj basti','अलीगंज बस्ती'],km:'2.1',when:['Sat · 9 AM–1 PM','शनि · सुबह 9–1'],left:3,
+  skills:[['Poster design','पोस्टर डिज़ाइन',1],['Teaching','पढ़ाना'],['Logistics','लॉजिस्टिक्स'],['Photography','फ़ोटोग्राफ़ी']],friends:['Riya and Kabir from your college are going','आपके कॉलेज से रिया और कबीर जा रहे हैं'],fr:['RG','KS'],
+  why:['You do design and they need a poster maker. 2 km away, Saturday morning.','आप डिज़ाइन करती हैं और इन्हें पोस्टर बनाने वाला चाहिए। 2 किमी दूर, शनिवार सुबह।'],score:92,likes:'1.2k',saves:'318'},
+ {id:'p2',cls:'c-env',art:'env',cause:['Environment','पर्यावरण'],title:['Gomti Ghat Clean-up','गोमती घाट सफ़ाई'],org:['Green Gomti Collective','ग्रीन गोमती कलेक्टिव'],oi:'GG',place:['Kudiya Ghat','कुड़िया घाट'],km:'4.5',when:['Sun · 7–10 AM','रवि · सुबह 7–10'],left:12,
+  skills:[['Outreach','आउटरीच'],['Logistics','लॉजिस्टिक्स'],['Poster design','पोस्टर डिज़ाइन',1]],friends:['6 people from your college are going','आपके कॉलेज से 6 लोग जा रहे हैं'],fr:['NM','AS','PT'],
+  why:['You saved 3 river clean-up reels last week, and your Sunday morning is free.','आपने पिछले हफ़्ते नदी सफ़ाई की 3 रील सेव कीं, और रविवार सुबह आप खाली हैं।'],score:81,likes:'860',saves:'204'},
+ {id:'p3',cls:'c-str',art:'str',stretch:1,cause:['Girls’ education','बालिका शिक्षा'],title:['Spoken English Club for Class 8 Girls','कक्षा 8 की लड़कियों के लिए स्पोकन इंग्लिश क्लब'],org:['Sakhi Sangam','सखी संगम'],oi:'SS',place:['Online','ऑनलाइन'],km:null,when:['Tue & Thu · 6–7 PM','मंगल और गुरु · शाम 6–7'],left:5,
+  skills:[['Teaching','पढ़ाना'],['Spoken English','बोलचाल की अंग्रेज़ी']],friends:['Sana from your squad volunteers here','आपकी टीम की सना यहाँ वॉलंटियर करती हैं'],fr:['SR'],
+  why:['Something new: you watch teaching reels but haven’t taught yet. Two evenings a week, from home.','कुछ नया: आप पढ़ाने वाली रील देखती हैं पर अभी तक पढ़ाया नहीं। हफ़्ते में दो शाम, घर से।'],score:68,likes:'540',saves:'97'},
+ {id:'p4',cls:'c-hlt',art:'hlt',cause:['Health','स्वास्थ्य'],title:['Community Blood Donation Camp','सामुदायिक रक्तदान शिविर'],org:['Jeevan Dhara Society','जीवन धारा सोसाइटी'],oi:'JD',place:['Hazratganj community hall','हज़रतगंज सामुदायिक भवन'],km:'5.8',when:['Sat · 10 AM–4 PM','शनि · सुबह 10–शाम 4'],left:9,
+  skills:[['Registration desk','पंजीकरण डेस्क'],['Outreach','आउटरीच']],friends:['Mohit is going','मोहित जा रहे हैं'],fr:['MY'],
+  why:['Your college NSS unit is a partner. The registration desk needs one more person.','आपके कॉलेज की NSS इकाई साझेदार है। पंजीकरण डेस्क पर एक और व्यक्ति चाहिए।'],score:74,likes:'2.4k',saves:'611'},
+];
+const STORIES=[
+ {id:'s1',cls:'c-rel',short:['Flood relief','बाढ़ राहत'],big:['FLOOD','बाढ़'],title:['Pack ration kits for Barabanki flood families','बाराबंकी के बाढ़ प्रभावित परिवारों के लिए राशन किट पैक करें'],need:['5 people needed in the next 3 hours','अगले 3 घंटों में 5 लोग चाहिए'],place:['Chinhat warehouse · 6 km','चिनहट गोदाम · 6 किमी'],t:'2:48'},
+ {id:'s2',cls:'c-hlt',short:['O− donors','O− रक्तदाता'],big:['O−','O−'],title:['O− blood needed at the district hospital','ज़िला अस्पताल में O− रक्त की ज़रूरत'],need:['2 donors needed today','आज 2 रक्तदाता चाहिए'],place:['Hazratganj · 5 km','हज़रतगंज · 5 किमी'],t:'5:10'},
+ {id:'s3',cls:'c-str',short:['Tonight','आज रात'],big:['RAIN','रैन'],title:['Blanket drive at the Charbagh night shelter','चारबाग रैन बसेरे में कंबल वितरण'],need:['8 people, 8–10 PM','8 लोग, रात 8–10 बजे'],place:['Charbagh · 3 km','चारबाग · 3 किमी'],t:'6:30'},
+];
+const SQUAD=[
+ {i:'AV',n:['Aarti Verma (you)','आरती वर्मा (आप)'],r:['Poster designer','पोस्टर डिज़ाइनर'],x:['First project','पहला प्रोजेक्ट'],v:0},
+ {i:'SR',n:['Sana Rizvi','सना रिज़वी'],r:['Teaching lead','टीचिंग लीड'],x:['14 projects','14 प्रोजेक्ट'],v:1},
+ {i:'KS',n:['Kabir Singh','कबीर सिंह'],r:['Teacher','शिक्षक'],x:['3 projects','3 प्रोजेक्ट'],v:0},
+ {i:'MY',n:['Mohit Yadav','मोहित यादव'],r:['Logistics','लॉजिस्टिक्स'],x:['7 projects','7 प्रोजेक्ट'],v:1},
+ {i:'RG',n:['Riya Gupta','रिया गुप्ता'],r:['Photographer','फ़ोटोग्राफ़र'],x:['2 projects','2 प्रोजेक्ट'],v:0},
+];
+const STEPS=[
+ {t:['Rakesh records a voice note','राकेश वॉइस नोट रिकॉर्ड करते हैं'],d:['No forms to fill. A 30-second voice note is all a small NGO needs to post a project.','कोई फ़ॉर्म नहीं। छोटे NGO को प्रोजेक्ट डालने के लिए बस 30 सेकंड का वॉइस नोट चाहिए।'],l:'ai',f:'vis'},
+ {t:['AI turns it into a reel','AI इसे रील में बदलता है'],d:['AI writes the caption, pulls out the roles and slots, and checks for children’s faces before anything goes live.','AI कैप्शन लिखता है, भूमिकाएँ और जगहें निकालता है, और पोस्ट से पहले बच्चों के चेहरों की जाँच करता है।'],l:'ai',f:'vis'},
+ {t:['Aarti’s personalised feed','आरती की पर्सनल फ़ीड'],d:['Her feed learned from the design and teaching reels she watched. She never filled a profile form.','उसकी फ़ीड ने उसके देखे डिज़ाइन और पढ़ाई वाले रील से सीखा। उसने कोई प्रोफ़ाइल फ़ॉर्म नहीं भरा।'],l:'content',f:'vis'},
+ {t:['One-tap Join, with a reason','एक टैप में जुड़ें, वजह के साथ'],d:['Every match explains itself: skill, cause, distance and time. The content is the sign-up.','हर मैच अपनी वजह बताता है: हुनर, मुद्दा, दूरी और समय। कंटेंट ही साइन-अप है।'],l:'logic',f:'trust'},
+ {t:['A balanced squad','संतुलित टीम'],d:['Every role is covered, veterans are mixed with newcomers, and a Friday reminder cuts no-shows.','हर भूमिका पूरी, अनुभवी और नए साथ, और शुक्रवार का रिमाइंडर गैरहाज़िरी घटाता है।'],l:'logic',f:'trust'},
+ {t:['QR + GPS check-in','QR + GPS चेक-इन'],d:['Attendance is recorded at the venue, so hours are never self-reported.','हाज़िरी वहीं दर्ज होती है, इसलिए घंटे ख़ुद से नहीं लिखे जाते।'],l:'logic',f:'proof'},
+ {t:['AI drafts her story','AI उसकी कहानी लिखता है'],d:['Three quick prompts become a post in her own words. She approves it with one tap.','तीन छोटे सवाल उसके अपने शब्दों में पोस्ट बन जाते हैं। वह एक टैप में मंज़ूर करती है।'],l:'ai',f:'proof'},
+ {t:['Rakesh verifies','राकेश पुष्टि करते हैं'],d:['The organiser confirms role and hours. Impossible claims are flagged automatically.','आयोजक भूमिका और घंटों की पुष्टि करते हैं। असंभव दावे अपने-आप फ़्लैग होते हैं।'],l:'logic',f:'proof'},
+ {t:['A verified portfolio','सत्यापित पोर्टफ़ोलियो'],d:['A shareable record that a college or employer can open and trust.','एक शेयर करने लायक़ रिकॉर्ड जिस पर कॉलेज या कंपनी भरोसा कर सके।'],l:'logic',f:'proof'},
+ {t:['Her story recruits friends','उसकी कहानी दोस्तों को जोड़ती है'],d:['The same post now advertises the next drive. Discovery, proof and recruitment from one piece of content.','वही पोस्ट अब अगली ड्राइव का प्रचार करती है। एक ही कंटेंट से खोज, सबूत और नए साथी।'],l:'content',f:'vis'},
+];
+const LAYER={content:['Content','कंटेंट'],logic:['Logic','लॉजिक'],ai:['AI','AI']};
+const FIX={vis:['Visibility','दृश्यता'],trust:['Trust','भरोसा'],proof:['Proof','सबूत']};
+
+const TEXT={
+ voice:['Namaste, this is Rakesh from Akshar Seva Trust. This Saturday, 9 to 1, we’re running a reading drive for children in Aliganj basti. We need people who can teach, someone to make posters, a couple of people for logistics and someone to take photos. Around eight volunteers.','नमस्ते, मैं अक्षर सेवा ट्रस्ट से राकेश। इस शनिवार सुबह 9 से 1 बजे तक अलीगंज बस्ती के बच्चों के लिए रीडिंग ड्राइव है। पढ़ाने वाले, पोस्टर बनाने वाला कोई, लॉजिस्टिक्स के लिए दो लोग और फ़ोटो लेने वाला कोई चाहिए। लगभग आठ वॉलंटियर।'],
+ caption:['Spent my Saturday morning in Aliganj making posters for Akshar Seva Trust’s reading drive. 60 kids, 40 new books and one very loud alphabet song. I didn’t expect the kids to start drawing their own posters by the end. The next drive is on 14 Dec. Come with me.','शनिवार की सुबह अलीगंज में अक्षर सेवा ट्रस्ट की रीडिंग ड्राइव के लिए पोस्टर बनाए। 60 बच्चे, 40 नई किताबें और एक बहुत ज़ोरदार वर्णमाला गीत। उम्मीद नहीं थी कि आख़िर तक बच्चे ख़ुद अपने पोस्टर बनाने लगेंगे। अगली ड्राइव 14 दिसंबर को है। साथ चलो।'],
+ a1:['Designed 6 big-letter posters and set up the reading corner.','बड़े अक्षरों वाले 6 पोस्टर बनाए और रीडिंग कॉर्नर सजाया।'],
+ a2:['The kids started drawing their own posters.','बच्चे ख़ुद अपने पोस्टर बनाने लगे।'],
+ a3:['About 60 children from Aliganj basti.','अलीगंज बस्ती के लगभग 60 बच्चों की।'],
+};
+
+/* ---------------- How it works page ---------------- */
+function pageHTML(){
+  const needs=[[tr('Find out a project exists near them','पता चले कि पास में कोई प्रोजेक्ट है'),'vis'],[tr('Believe it is worth their Saturday','भरोसा हो कि यह उनके शनिवार के लायक़ है'),'trust'],[tr('Commit and actually show up','वादा करें और सच में पहुँचें'),'trust'],[tr('Contribute in a role that uses their skills','ऐसी भूमिका निभाएँ जिसमें उनका हुनर काम आए'),'trust'],[tr('Get something lasting: credit and a reason to return','कुछ स्थायी मिले: श्रेय और लौटने की वजह'),'proof']];
+  const roots=[['vis',tr('Projects live in WhatsApp forwards and notice boards. A student in Lucknow can’t see what is happening in their own neighbourhood, and organisers only reach their own circle.','प्रोजेक्ट WhatsApp फ़ॉरवर्ड और नोटिस बोर्ड में खो जाते हैं। लखनऊ का छात्र अपने ही मोहल्ले की गतिविधि नहीं देख पाता, और आयोजक सिर्फ़ अपने दायरे तक पहुँचते हैं।')],
+    ['trust',tr('Young people can’t tell if a project is genuine or who else is going. Organisers can’t tell who will turn up or whether claimed skills are real.','युवा नहीं जान पाते कि प्रोजेक्ट असली है या और कौन जा रहा है। आयोजक नहीं जान पाते कि कौन आएगा या बताए गए हुनर सच्चे हैं।')],
+    ['proof',tr('Hours are self-reported and certificates can’t be checked. Effort earns no credit that a college or employer will believe, so people stop coming back.','घंटे ख़ुद लिखे जाते हैं और प्रमाणपत्र जाँचे नहीं जा सकते। मेहनत का ऐसा श्रेय नहीं मिलता जिस पर कॉलेज या कंपनी भरोसा करे, इसलिए लोग लौटते नहीं।')]];
+  const layers=[
+    {c:'c-edu',a:'edu',k:tr('Layer 1 · The face','लेयर 1 · चेहरा'),h:tr('Content','कंटेंट'),p:tr('Meets young people where they already are: a feed of short stories about real projects nearby.','युवाओं से वहीं मिलता है जहाँ वे पहले से हैं: आसपास के असली प्रोजेक्ट की छोटी कहानियों की फ़ीड।'),
+     li:[tr('15–30 second project reels','15–30 सेकंड की प्रोजेक्ट रील'),tr('24-hour stories for urgent needs','तुरंत ज़रूरतों के लिए 24 घंटे की स्टोरी'),tr('Friends going, shown on every card','हर कार्ड पर कौन-से दोस्त जा रहे हैं'),tr('One-tap Join on every post','हर पोस्ट पर एक टैप में जुड़ें')],f:['vis']},
+    {c:'c-str',a:'str',k:tr('Layer 2 · The engine','लेयर 2 · इंजन'),h:tr('Logic','लॉजिक'),p:tr('Makes outcomes reliable once someone taps Join.','Join दबाने के बाद नतीजों को भरोसेमंद बनाता है।'),
+     li:[tr('Matching on skill, cause, distance and time','हुनर, मुद्दे, दूरी और समय पर मैचिंग'),tr('Balanced squads with every role covered','हर भूमिका वाली संतुलित टीमें'),tr('No-show prediction and reminders','गैरहाज़िरी का अनुमान और रिमाइंडर'),tr('QR + GPS check-in, organiser and peer verification','QR + GPS चेक-इन, आयोजक और साथियों की पुष्टि')],f:['trust','proof']},
+    {c:'c-env',a:'env',k:tr('Layer 3 · The multiplier','लेयर 3 · गुणक'),h:tr('AI','AI'),p:tr('Makes it personal for every user and effortless for every organiser, across all 75 districts.','सभी 75 ज़िलों में हर यूज़र के लिए पर्सनल और हर आयोजक के लिए आसान बनाता है।'),
+     li:[tr('Learns interests from views, saves and skips','देखने, सेव और स्किप से रुचि सीखता है'),tr('Turns a voice note into a ready reel','वॉइस नोट को तैयार रील में बदलता है'),tr('Turns three answers into an impact story','तीन जवाबों को इम्पैक्ट कहानी में बदलता है'),tr('Screens for consent and children’s safety','सहमति और बच्चों की सुरक्षा की जाँच')],f:['vis','trust','proof']}];
+  const who=[ 'RK','RK','AV','AV','AV','AV','AV','RK','AV','NM'];
+  const whoN={RK:tr('Rakesh, organiser','राकेश, आयोजक'),AV:tr('Aarti, volunteer','आरती, वॉलंटियर'),NM:tr('Neha, Aarti’s friend','नेहा, आरती की दोस्त')};
+  const loop=[['home',tr('Discover','खोज'),tr('A reel shows Aarti a project near her.','एक रील आरती को पास का प्रोजेक्ट दिखाती है।')],['users',tr('Join','जुड़ना'),tr('She joins from the same post, in one tap.','वह उसी पोस्ट से एक टैप में जुड़ती है।')],['shield',tr('Verify','पुष्टि'),tr('Her story is confirmed and becomes a portfolio entry.','उसकी कहानी पुष्ट होकर पोर्टफ़ोलियो एंट्री बनती है।')],['share',tr('Recruit','नए साथी'),tr('Friends see it and join the next drive.','दोस्त इसे देखकर अगली ड्राइव से जुड़ते हैं।')]];
+  const fan=[[PROJ[1],'a'],[PROJ[0],'b'],[PROJ[3],'c']];
+  return `
+  <div class="topbar"><div class="brand"><span class="mark" style="width:36px;height:36px;border-radius:11px">${ic('flame',22)}</span><span class="bname">${tr('UP Sankalp','यूपी संकल्प')}</span></div><span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Language"><button data-act="setlang" data-v="en" class="${S.lang==='en'?'on':''}">English</button><button data-act="setlang" data-v="hi" class="${S.lang==='hi'?'on':''}">हिंदी</button></div></div>
+  <section class="hero"><div>
+    <div class="kick">${tr('How it works · Youth volunteering for Uttar Pradesh','यह कैसे काम करता है · उत्तर प्रदेश के युवाओं के लिए स्वयंसेवा')}</div>
+    <h1 style="margin-top:10px">${tr('From scrolling to <em>social impact</em>','स्क्रॉलिंग से <em>सामाजिक बदलाव</em> तक')}</h1>
+    <p class="lede">${tr('UP Sankalp puts community projects into a young person’s feed as short stories. One tap joins, AI builds the team, and every verified contribution becomes a portfolio entry that recruits the next volunteer.','यूपी संकल्प सामुदायिक प्रोजेक्ट को छोटी कहानियों के रूप में युवाओं की फ़ीड में लाता है। एक टैप में जुड़ें, AI टीम बनाता है, और हर सत्यापित योगदान पोर्टफ़ोलियो एंट्री बनकर अगले वॉलंटियर को जोड़ता है।')}</p>
+    <div class="hero-ctas"><button class="btn big mari" data-act="scrollto" data-v="try">${tr('Log in as Aarti','आरती के रूप में लॉग इन करें')}${ic('arrow',18,2.2)}</button><button class="btn big" data-act="scrollto" data-v="how">${tr('Read how it works','जानें यह कैसे काम करता है')}</button></div>
+  </div>
+  <div class="fan" aria-hidden="true">${fan.map(([p,c])=>`<div class="fanc ${c} ${p.cls}">${art(p.art)}<small>${L(p.cause)}</small><span>${L(p.title)}</span><span class="pj">${tr('Join','जुड़ें')}</span></div>`).join('')}</div></section>
+
+  <section class="blk" id="how"><div class="blk-head"><div class="kick">${tr('1 · The problem, from first principles','1 · समस्या, मूल सिद्धांतों से')}</div>
+    <h2>${tr('For volunteering to happen, five things must go right','स्वयंसेवा के लिए पाँच चीज़ें सही होनी चाहिए')}</h2>
+    <p>${tr('We didn’t start with an algorithm. We asked what has to be true for a young person to volunteer, and where it breaks.','हमने किसी एल्गोरिद्म से शुरुआत नहीं की। हमने पूछा कि किसी युवा के स्वयंसेवा करने के लिए क्या सच होना चाहिए, और यह कहाँ टूटता है।')}</p></div>
+    <div class="needs">${needs.map((n,i)=>`<div class="need"><span class="n">${i+1}</span><b>${n[0]}</b><span class="tags"><span class="tag ${n[1]}">${L(FIX[n[1]])}</span></span></div>`).join('')}</div>
+    <div class="roots">${roots.map(r=>`<div class="root"><div class="kick">${tr('Root cause','मूल कारण')}</div><h3><i class="dot ${r[0]}"></i>${tr('No ','')}${S.lang==='hi'?L(FIX[r[0]])+' की कमी':L(FIX[r[0]]).toLowerCase()}</h3><p>${r[1]}</p></div>`).join('')}</div>
+    <div class="callout">${ic('alert',20)}<span>${tr('The three feed each other. With no visibility, few join. With no trust, those who join don’t commit. With no proof, those who commit don’t return, so nobody sees their example. Fixing one alone stalls, so we designed for all three.','तीनों एक-दूसरे को बढ़ाते हैं। दृश्यता नहीं तो कम लोग जुड़ते हैं। भरोसा नहीं तो जुड़ने वाले टिकते नहीं। सबूत नहीं तो टिकने वाले लौटते नहीं, और कोई उनका उदाहरण नहीं देखता। एक को ठीक करने से बात नहीं बनती, इसलिए हमने तीनों के लिए डिज़ाइन किया।')}</span></div>
+  </section>
+
+  <section class="blk"><div class="blk-head"><div class="kick">${tr('2 · The solution','2 · समाधान')}</div><h2>${tr('Three layers, each with one job','तीन लेयर, हर एक का एक काम')}</h2>
+    <p>${tr('Content drives usage, logic makes outcomes reliable, and AI makes it scale.','कंटेंट इस्तेमाल बढ़ाता है, लॉजिक नतीजे भरोसेमंद बनाता है, और AI इसे बड़े पैमाने पर ले जाता है।')}</p></div>
+    <div class="layers">${layers.map(l=>`<div class="layer"><div class="lh ${l.c}">${art(l.a)}<small>${l.k}</small><h3>${l.h}</h3></div><div class="lb"><p>${l.p}</p><ul>${l.li.map(x=>`<li>${ic('check',16,2.4)}<span>${x}</span></li>`).join('')}</ul><span class="tags">${tr('<span class="tag">Fixes</span>','<span class="tag">हल करता है</span>')}${l.f.map(f=>`<span class="tag ${f}">${L(FIX[f])}</span>`).join('')}</span></div></div>`).join('')}</div>
+  </section>
+
+  <section class="blk"><div class="blk-head"><div class="kick">${tr('3 · The journey','3 · सफ़र')}</div><h2>${tr('One project, end to end','एक प्रोजेक्ट, शुरू से अंत तक')}</h2>
+    <p>${tr('Rakesh posts a reading drive. Aarti finds it, joins, shows up and gets recognised. Her story brings in her friends. You can try every step in the app below.','राकेश एक रीडिंग ड्राइव पोस्ट करते हैं। आरती उसे खोजती है, जुड़ती है, पहुँचती है और पहचान पाती है। उसकी कहानी उसके दोस्तों को जोड़ती है। नीचे ऐप में हर क़दम आज़मा सकते हैं।')}</p></div>
+    <div class="journey">${STEPS.map((s,i)=>`<div class="jstep"><div class="top"><span class="n">${i+1}</span><span class="who">${whoN[who[i]]}</span></div><b>${L(s.t)}</b><p>${L(s.d)}</p><span class="tags"><span class="tag ${s.f}">${L(FIX[s.f])}</span><span class="tag">${L(LAYER[s.l])}</span></span></div>`).join('')}</div>
+  </section>
+
+  <section class="blk"><div class="blk-head"><div class="kick">${tr('4 · Why it grows','4 · यह क्यों बढ़ता है')}</div><h2>${tr('One piece of content does four jobs','एक कंटेंट चार काम करता है')}</h2>
+    <p>${tr('A listings portal needs fresh marketing for every project. Here, every verified story advertises the next one, so costs fall as the library grows.','लिस्टिंग पोर्टल को हर प्रोजेक्ट के लिए नई मार्केटिंग चाहिए। यहाँ हर सत्यापित कहानी अगले प्रोजेक्ट का प्रचार करती है, इसलिए लाइब्रेरी बढ़ने के साथ लागत घटती है।')}</p></div>
+    <div class="loopbig">${loop.map(x=>`<div class="ln">${ic(x[0],24)}<b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
+  </section>`;
+}
+function tipsHTML(){
+  const T=[[S.loggedIn,tr('Log in as Aarti','आरती के रूप में लॉग इन करें'),tr('Tap Get OTP. The code fills itself.','OTP पाएँ दबाएँ। कोड अपने-आप भर जाएगा।')],
+   [S.joined,tr('Join the Saturday Reading Drive','शनिवार रीडिंग ड्राइव से जुड़ें'),tr('It’s the first reel. Tap Join to see why it matched her.','यह पहली रील है। Join दबाकर देखें कि यह उससे क्यों मैच हुई।')],
+   [S.checkedIn,tr('Meet the squad and check in','टीम से मिलें और चेक-इन करें'),tr('Squad tab, then scan the venue QR.','टीम टैब, फिर स्थान का QR स्कैन करें।')],
+   [S.posted,tr('Post her story with AI','AI से उसकी कहानी पोस्ट करें'),tr('Three answers become a post.','तीन जवाब पोस्ट बन जाते हैं।')],
+   [S.verified,tr('Verify it as Rakesh','राकेश बनकर पुष्टि करें'),tr('Use “Switch to Rakesh” after posting.','पोस्ट के बाद “राकेश पर जाएँ” दबाएँ।')],
+   [S.friendJoined,tr('Watch it recruit a friend','देखें यह दोस्त को कैसे जोड़ती है'),tr('From her portfolio, open Neha’s feed.','पोर्टफ़ोलियो से नेहा की फ़ीड खोलें।')],
+   [S.gen==='done',tr('Bonus: post a project as Rakesh','बोनस: राकेश बनकर प्रोजेक्ट पोस्ट करें'),tr('Log out, then log in as organiser and record a voice note.','लॉग आउट करें, फिर आयोजक के रूप में लॉग इन करके वॉइस नोट रिकॉर्ड करें।')]];
+  const n=T.filter(t=>t[0]).length;
+  return `<div><div class="kick">${tr('Try it yourself','ख़ुद आज़माएँ')}</div><h2>${tr('You are Aarti','आप आरती हैं')}</h2>
+   <p class="mini" style="font-size:15px">${tr('A second-year design student in Lucknow. Log in, scroll your feed and follow one project all the way through.','लखनऊ की दूसरे वर्ष की डिज़ाइन छात्रा। लॉग इन करें, अपनी फ़ीड देखें और एक प्रोजेक्ट को शुरू से अंत तक पूरा करें।')}</p></div>
+   <div class="kick">${tr(`${n} of ${T.length} done`,`${T.length} में से ${n} पूरे`)}</div>
+   <ol class="tiplist">${T.map(t=>`<li class="tip ${t[0]?'done':''}"><span class="tk">${ic('check',14,2.8)}</span><span><b>${t[1]}</b><small>${t[2]}</small></span></li>`).join('')}</ol>
+   <div><button class="btn" data-act="reset">${ic('back',16)}${tr('Start over','फिर से शुरू करें')}</button></div>
+   <p class="g-note">${tr('AI outputs are scripted for the demo. Nothing you type leaves this page.','डेमो के लिए AI के जवाब पहले से तय हैं। आप जो लिखते हैं वह इस पेज से बाहर नहीं जाता।')}</p>`;
+}
+function loginHTML(){
+  const d=['4','2','1','9'];
+  return `<div class="login-hero c-edu">${art('edu')}
+    <div class="lh-top"><span class="mark">${ic('flame',18)}</span><span class="spacer"></span><button class="lang" data-act="lang" aria-label="Language"><span class="${S.lang==='en'?'on':''}">EN</span><span class="${S.lang==='hi'?'on':''}">हि</span></button></div>
+    <h2>${tr('UP Sankalp','यूपी संकल्प')}</h2><p>${tr('Find projects near you. Join in one tap. Get credit for what you do.','अपने आसपास के प्रोजेक्ट खोजें। एक टैप में जुड़ें। अपने काम का श्रेय पाएँ।')}</p></div>
+  <div class="login-form">
+    <div><h3 style="font-size:21px;font-weight:800">${tr('Log in','लॉग इन करें')}</h3><p class="mini">${tr('Demo account: Aarti Verma, design student, Lucknow','डेमो खाता: आरती वर्मा, डिज़ाइन छात्रा, लखनऊ')}</p></div>
+    <div class="field"><label for="phoneIn">${tr('Mobile number','मोबाइल नंबर')}</label><input id="phoneIn" type="tel" value="+91 98765 43210" readonly></div>
+    ${S.otp!=='none'?`<div class="field"><label>${tr('OTP sent by SMS','SMS से भेजा गया OTP')}</label><div class="otp">${d.map((x,i)=>`<span class="${i<S.otpN?'f':''}">${i<S.otpN?x:''}</span>`).join('')}</div>${S.otp==='filled'?`<small class="mini" style="display:flex;gap:4px;align-items:center;margin-top:6px">${ic('check',14,2.4)}${tr('Auto-filled from SMS','SMS से अपने-आप भरा गया')}</small>`:''}</div>`:''}
+    ${S.otp==='none'?`<button class="cta" data-act="otp">${tr('Get OTP','OTP पाएँ')}</button>`:`<button class="cta" data-act="login" ${S.otp!=='filled'?'disabled':''}>${tr('Verify and log in','पुष्टि करें और लॉग इन करें')}${ic('arrow',18,2.4)}</button>`}
+    <div class="or">${tr('or','या')}</div>
+    <button class="cta ghost" data-act="loginorg">${av('RK','sm')}${tr('Log in as organiser (Rakesh)','आयोजक के रूप में लॉग इन (राकेश)')}</button>
+    <p class="mini" style="text-align:center">${tr('Under 18? A guardian approves your account first.','18 से कम उम्र? पहले अभिभावक आपके खाते को मंज़ूरी देते हैं।')}</p>
+  </div>`;
+}
+
+/* ---------------- Phone ---------------- */
+function statusBar(){return `<div class="statusbar"><span>9:41</span><span class="sig">${ic('sig',16)}<span style="font-size:12px">4G</span><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="1.5" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>`}
+function appBar(){if(S.screen==='login')return '';
+  const who=S.screen==='friend'?'NM':(S.role==='org'?'RK':'AV');
+  return `<header class="appbar"><div class="brand"><span class="mark">${ic('flame',18)}</span><span class="bname">${tr('UP Sankalp','यूपी संकल्प')}</span></div><span class="spacer"></span>
+  <button class="lang" data-act="lang" aria-label="${tr('Switch to Hindi','अंग्रेज़ी में बदलें')}"><span class="${S.lang==='en'?'on':''}">EN</span><span class="${S.lang==='hi'?'on':''}">हि</span></button>
+  <button class="persona" data-act="me" title="${tr('My profile','मेरी प्रोफ़ाइल')}">${av(who)}</button></header>`;
+}
+function tabBar(){
+  if(S.screen==='friend'||S.screen==='login')return '';
+  const tabs=S.role==='org'?[['create','mic',['Create','बनाएँ']],['dash','chart',['Dashboard','डैशबोर्ड']]]
+   :[['feed','home',['Feed','फ़ीड']],['squad','users',['Squad','टीम']],['checkin','qr',['Check-in','चेक-इन']],['story','pen',['Story','कहानी']],['portfolio','award',['Portfolio','पोर्टफ़ोलियो']]];
+  return `<nav class="tabbar">${tabs.map(([k,i,l])=>`<button class="tab ${S.screen===k?'on':''}" data-act="nav" data-v="${k}">${ic(i,22)}<span>${L(l)}</span><span class="pip"></span></button>`).join('')}</nav>`;
+}
+
+const SHORT={p1:{w:['Needs a poster designer, like you','आप जैसे पोस्टर डिज़ाइनर की ज़रूरत'],f:['Riya & Kabir going','रिया और कबीर जा रहे हैं']},
+ p2:{w:['You saved 3 river clean-up reels','आपने नदी सफ़ाई की 3 रील सेव कीं'],f:['6 classmates going','6 सहपाठी जा रहे हैं']},
+ p3:{w:['New for you: try teaching from home','आपके लिए नया: घर से पढ़ाकर देखें'],f:['Sana volunteers here','सना यहाँ पढ़ाती हैं']},
+ p4:{w:['Your college NSS is a partner','आपके कॉलेज की NSS साझेदार है'],f:['Mohit is going','मोहित जा रहे हैं']}};
+function reelHTML(p){
+  const joined=p.id==='p1'?S.joined:S.others.includes(p.id);const x=SHORT[p.id];
+  return `<article class="reel ${p.cls}">${art(p.art)}
+   <div class="top"><div class="chips"><span class="chip">${L(p.cause)}</span>${p.id==='p1'&&S.published?`<span class="chip new">${tr('New','नया')}</span>`:''}${p.stretch?`<span class="chip hot">${ic('spark',13)}${tr('Something new','कुछ नया')}</span>`:''}</div></div>
+   <div class="body">
+    <div class="orgline">${av(p.oi,'sm')}<span>${L(p.org)}</span><span class="vtick" title="${tr('Verified organiser','सत्यापित आयोजक')}">${ic('check',11,3)}</span></div>
+    <h3>${L(p.title)}</h3>
+    <div class="meta">${p.km?`${p.km} ${tr('km','किमी')}`:L(p.place)} · ${L(p.when)}</div>
+    <div class="why">${ic('spark',15)}<span>${L(x.w)}</span></div>
+    <div class="row-b"><div class="friends"><span class="av-stack">${p.fr.slice(0,2).map(f=>av(f,'sm')).join('')}</span><span>${L(x.f)}</span></div><span class="left">${tr(`${p.left} spots left`,`${p.left} जगह बाकी`)}</span></div>
+    ${joined?`<button class="join done" data-act="${p.id==='p1'?'nav':'noop'}" data-v="squad">${ic('check',20,2.4)}${p.id==='p1'?tr('Joined · View squad','जुड़ गए · टीम देखें'):tr('Joined','जुड़ गए')}</button>`
+     :`<button class="join" data-act="openjoin" data-v="${p.id}">${tr('Join','जुड़ें')}</button>`}
+   </div></article>`;
+}
+function feedHTML(){
+  return `<div class="greet"><b>${tr('Namaste, Aarti','नमस्ते, आरती')}</b><small>${tr('3 projects near you need your skills this weekend','इस वीकेंड आपके पास 3 प्रोजेक्ट को आपके हुनर की ज़रूरत है')}</small></div><div class="stories">${STORIES.map((s,i)=>`<button class="sb" data-act="story" data-v="${s.id}"><span class="ring"><span class="in ${s.cls}">${L(s.big)}</span></span><small>${L(s.short)}</small></button>`).join('')}
+   <button class="sb"><span class="ring seen"><span class="in c-env">${tr('SQUAD','टीम')}</span></span><small>${tr('Your squads','आपकी टीमें')}</small></button></div>
+   <div class="sec-label"><span>${tr('For you · Lucknow','आपके लिए · लखनऊ')}</span><span>${tr('Ranked for Aarti','आरती के लिए क्रम')}</span></div>
+   ${PROJ.map(reelHTML).join('')}
+   <div class="end">${tr('You’re all caught up. New projects near you appear here first.','आपने सब देख लिया। आसपास के नए प्रोजेक्ट सबसे पहले यहीं दिखेंगे।')}</div>`;
+}
+function joinSheet(){
+  const p=PROJ.find(x=>x.id===S.sheet);const main=p.id==='p1';
+  const F=main?[[tr('Skill fit','हुनर का मेल'),tr('Poster design needed','पोस्टर डिज़ाइन चाहिए'),95],[tr('Cause interest','मुद्दे में रुचि'),tr('7 teaching reels watched','पढ़ाई की 7 रील देखीं'),88],[tr('Distance','दूरी'),tr('2.1 km, 12 min by e-rickshaw','2.1 किमी, ई-रिक्शा से 12 मिनट'),90],[tr('Availability','उपलब्धता'),tr('Saturday morning is free','शनिवार सुबह खाली'),100],[tr('Reliability','भरोसेमंदी'),tr('New member, starts neutral','नई सदस्य, शुरुआत सामान्य'),70]]
+   :[[tr('Skill fit','हुनर का मेल'),'',p.score-6],[tr('Cause interest','मुद्दे में रुचि'),'',p.score+4],[tr('Distance','दूरी'),p.km?`${p.km} ${tr('km','किमी')}`:tr('Online','ऑनलाइन'),p.km?80:100],[tr('Availability','उपलब्धता'),'',95]];
+  const roles=main?[['poster',tr('Poster & signage designer','पोस्टर और साइनेज डिज़ाइनर'),tr('Matches your skill · 1 spot','आपके हुनर से मेल · 1 जगह'),0],['photo',tr('Photographer','फ़ोटोग्राफ़र'),tr('1 spot','1 जगह'),0],['teach',tr('Reading volunteer','पढ़ाने वाले वॉलंटियर'),tr('Full · join waitlist','भर गया · प्रतीक्षा सूची'),1]]:[['gen',tr('General volunteer','सामान्य वॉलंटियर'),tr(`${p.left} spots`,`${p.left} जगह`),0]];
+  const pick=main?S.pick:'gen';
+  return `<div class="sheet-wrap" data-act="closesheet"><div class="sheet" role="dialog" aria-label="${L(p.title)}">
+   <div class="handle"></div>
+   <div><div class="kick">${L(p.org)}</div><h3 style="font-size:22px;font-weight:800">${L(p.title)}</h3><p class="mini">${L(p.when)} · ${L(p.place)}</p></div>
+   <div class="score"><div class="ring" style="--p:${p.score}"><span>${p.score}</span></div><div><b style="font-size:16px">${p.score>85?tr('Strong match','बहुत अच्छा मेल'):tr('Good match','अच्छा मेल')}</b><p class="mini">${tr('Here’s how we matched you. No forms needed: we learned from what you watched and saved.','हमने आपको ऐसे मैच किया। कोई फ़ॉर्म नहीं: आपने जो देखा और सेव किया, उससे सीखा।')}</p></div></div>
+   <div style="display:flex;flex-direction:column;gap:9px">${F.map(f=>`<div class="factor"><span>${f[0]} ${f[1]?`<em>· ${f[1]}</em>`:''}</span><b style="font-variant-numeric:tabular-nums">${f[2]}</b><div class="bar"><i style="width:${f[2]}%"></i></div></div>`).join('')}</div>
+   <div><div class="kick" style="margin-bottom:6px">${tr('Pick your role','अपनी भूमिका चुनें')}</div><div class="roles">${roles.map(r=>`<button class="role ${pick===r[0]?'on':''}" data-act="pick" data-v="${r[0]}" ${r[3]?'disabled':''}><span class="rad"></span><span><b style="font-size:14.5px;display:block">${r[1]}</b><small class="mini">${r[2]}</small></span></button>`).join('')}</div></div>
+   <div class="note">${ic('bell',16)}<span>${tr('Your squad forms as soon as you join. We’ll remind you on Friday at 7 PM.','जुड़ते ही आपकी टीम बन जाएगी। हम शुक्रवार शाम 7 बजे याद दिलाएँगे।')}</span></div>
+   <button class="cta" data-act="confirmjoin">${tr('Confirm and join','पक्का करें और जुड़ें')}${ic('arrow',18,2.4)}</button>
+  </div></div>`;
+}
+function storyOverlay(){
+  const s=STORIES.find(x=>x.id===S.story);
+  return `<div class="story-ov ${s.cls}">${art('rel')}<div class="prog" style="position:relative"><i class="fill"></i></div>
+   <button class="x" data-act="closestory" aria-label="${tr('Close','बंद करें')}">${ic('x',18)}</button>
+   <div class="chips" style="position:relative"><span class="chip hot">${ic('alert',13)}${tr('Urgent · 24-hour story','तुरंत · 24 घंटे की स्टोरी')}</span></div>
+   <h3 style="position:relative">${L(s.title)}</h3>
+   <p style="position:relative;font-size:16px;color:var(--on-media-dim)">${L(s.need)}<br>${ic('pin',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${L(s.place)}</p>
+   <div style="position:relative;display:flex;align-items:flex-end;justify-content:space-between"><div><div class="count">${s.t}</div><small style="color:var(--on-media-dim)">${tr('hours left to fill','भरने के लिए बचे घंटे')}</small></div><div class="friends"><span class="av-stack">${av('MY','sm')}${av('PT','sm')}</span>${tr('2 friends going','2 दोस्त जा रहे हैं')}</div></div>
+   <button class="join" style="position:relative" data-act="storyjoin">${tr('Join now','अभी जुड़ें')}${ic('arrow',20,2.4)}</button></div>`;
+}
+
+function squadHTML(){
+  if(!S.joined)return emptyHTML('users',tr('No squad yet','अभी कोई टीम नहीं'),tr('Join a project from your feed and we’ll build a balanced team around you.','अपनी फ़ीड से किसी प्रोजेक्ट में जुड़ें, हम आपके साथ एक संतुलित टीम बनाएँगे।'),'feed',tr('Go to feed','फ़ीड पर जाएँ'));
+  return `<div class="pad">
+   <div class="title"><span class="ai-badge">${ic('spark',12)}${tr('Formed by AI','AI द्वारा बनी')}</span><h2>${tr('Squad Akshar · Team 1','स्क्वॉड अक्षर · टीम 1')}</h2><p>${tr('Saturday Reading Drive · Sat 9 AM–1 PM','शनिवार रीडिंग ड्राइव · शनि सुबह 9–1')}</p></div>
+   <div class="card"><div class="kick">${tr('Why this team works','यह टीम क्यों सही है')}</div>
+    <div class="balance"><div><b>5/5</b><small>${tr('roles covered','भूमिकाएँ पूरी')}</small></div><div><b>2 + 3</b><small>${tr('veterans + newcomers','अनुभवी + नए')}</small></div><div><b>94%</b><small>${tr('expected turnout','अनुमानित उपस्थिति')}</small></div></div></div>
+   <div class="card" style="gap:0">${SQUAD.map(m=>`<div class="li">${av(m.i)}<div class="grow"><b>${L(m.n)}</b><small>${L(m.r)} · ${L(m.x)}</small></div>${m.v?`<span class="pill info">${tr('Veteran','अनुभवी')}</span>`:''}</div>`).join('')}</div>
+   <div class="notif"><span class="mark">${ic('bell',18)}</span><div class="grow" style="flex:1;min-width:0"><b style="font-size:14px">${tr('Friday, 7:00 PM reminder','शुक्रवार, शाम 7:00 रिमाइंडर')}</b><small class="mini" style="display:block">${tr('Tomorrow 9 AM at Aliganj Community Centre. Bring A3 sheets and markers. Your squad is confirmed.','कल सुबह 9 बजे अलीगंज सामुदायिक केंद्र। A3 शीट और मार्कर लाएँ। आपकी टीम पक्की है।')}</small></div></div>
+   <div class="card"><div class="kick">${tr('Squad chat','टीम चैट')}</div><div class="chat">
+    <div class="msg">${av('SR','sm')}<p>${tr('Welcome Aarti! Can you make 6 posters with big letters? The kids are 6–10.','स्वागत है आरती! क्या तुम बड़े अक्षरों वाले 6 पोस्टर बना सकती हो? बच्चे 6–10 साल के हैं।')}</p></div>
+    <div class="msg">${av('MY','sm')}<p>${tr('I’ll bring the mats and the book crates.','मैं दरियाँ और किताबों के बक्से ले आऊँगा।')}</p></div>
+    <div class="msg me">${av('AV','sm')}<p>${tr('Yes! I’ll do Hindi and English alphabet posters 🙌','हाँ! मैं हिंदी और अंग्रेज़ी वर्णमाला के पोस्टर बनाऊँगी 🙌')}</p></div></div></div>
+   <button class="cta ink" data-act="nav" data-v="checkin">${tr('It’s Saturday: go to check-in','शनिवार हो गया: चेक-इन करें')}${ic('arrow',18,2.4)}</button></div>`;
+}
+function emptyHTML(i,h,p,go,label){return `<div class="empty">${ic(i,40,1.6)}<h3>${h}</h3><p>${p}</p>${go?`<button class="cta ghost" style="max-width:220px" data-act="nav" data-v="${go}">${label}</button>`:''}</div>`}
+function checkinHTML(){
+  if(!S.joined)return emptyHTML('qr',tr('Nothing to check in to','चेक-इन के लिए कुछ नहीं'),tr('Once you join a project, scan the QR code at the venue to record your attendance.','प्रोजेक्ट से जुड़ने के बाद, हाज़िरी दर्ज करने के लिए वहाँ का QR कोड स्कैन करें।'),'feed',tr('Find a project','प्रोजेक्ट खोजें'));
+  return `<div class="pad">
+   <div class="title"><h2>${tr('Check in at the venue','स्थान पर चेक-इन करें')}</h2><p>${tr('Aliganj Community Centre · Saturday Reading Drive','अलीगंज सामुदायिक केंद्र · शनिवार रीडिंग ड्राइव')}</p></div>
+   <div class="finder"><div class="qr"></div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>${S.scanning?'<i class="scanline"></i>':''}
+    ${S.checkedIn?`<div class="ok"><div>${ic('check',48,2.6)}${tr('Checked in','चेक-इन हो गया')}<small style="font-family:var(--font-body);font-weight:500;font-size:14px">9:04 AM</small></div></div>`:''}</div>
+   ${S.checkedIn?`<div class="card" style="gap:8px">
+     <div class="trail"><div><span class="tick">${ic('qr',13,2.2)}</span>${tr('Venue QR matched: Akshar Seva Trust','स्थान का QR मेल खाया: अक्षर सेवा ट्रस्ट')}</div><div><span class="tick">${ic('gps',13,2.2)}</span>${tr('GPS within 40 m of the venue','GPS स्थान से 40 मीटर के भीतर')}</div><div><span class="tick">${ic('clock',13,2.2)}</span>${tr('Clock started at 9:04 AM. Ends when you check out.','समय सुबह 9:04 से शुरू। चेक-आउट पर रुकेगा।')}</div></div></div>
+     <button class="cta" data-act="nav" data-v="story">${tr('Event over? Tell your story','कार्यक्रम ख़त्म? अपनी कहानी बताएँ')}${ic('arrow',18,2.4)}</button>`
+   :`<p class="mini" style="text-align:center">${tr('Point your camera at the QR poster at the entrance. Your location is checked once and never shared.','प्रवेश द्वार पर लगे QR पोस्टर पर कैमरा रखें। आपकी लोकेशन एक बार जाँची जाती है और साझा नहीं होती।')}</p>
+     <button class="cta" data-act="scan" ${S.scanning?'disabled':''}>${S.scanning?tr('Scanning…','स्कैन हो रहा है…'):tr('Scan venue QR','स्थान का QR स्कैन करें')}</button>`}
+  </div>`;
+}
+function impactCard(stamp){
+  return `<div class="impact c-edu">${art('edu')}
+    <div><div class="kick" style="color:var(--on-media-dim)">${tr('Impact card','इम्पैक्ट कार्ड')}</div><div class="big">60<br><span style="font-size:22px">${tr('children reached','बच्चों तक पहुँचे')}</span></div></div>
+    ${stamp?`<span class="stamp ${S.verified?'':'pend'}">${S.verified?ic('shield',15,2.2)+tr('Verified','सत्यापित'):tr('Pending','लंबित')}</span>`:''}
+    <div class="row"><div><b>4 ${tr('hrs','घंटे')}</b><small>${tr('volunteered','सेवा')}</small></div><div><b>${tr('Design','डिज़ाइन')}</b><small>${tr('6 posters','6 पोस्टर')}</small></div><div><b>${tr('Aliganj','अलीगंज')}</b><small>${tr('7 Dec 2026','7 दिसंबर 2026')}</small></div></div></div>`;
+}
+function storyHTML(){
+  if(!S.checkedIn)return emptyHTML('pen',tr('Your story starts at the event','आपकी कहानी कार्यक्रम से शुरू होती है'),tr('Check in at the venue first. Only checked-in volunteers can post verified stories.','पहले स्थान पर चेक-इन करें। सिर्फ़ चेक-इन वाले वॉलंटियर ही सत्यापित कहानी पोस्ट कर सकते हैं।'),'checkin',tr('Go to check-in','चेक-इन पर जाएँ'));
+  const qs=[[tr('What did you do?','आपने क्या किया?'),L(TEXT.a1)],[tr('What surprised you?','आपको किस बात ने चौंकाया?'),L(TEXT.a2)],[tr('Who did it help?','इससे किसकी मदद हुई?'),L(TEXT.a3)]];
+  const post=`<div class="post"><div class="post-head">${av('AV','sm')}<div><b>${tr('Aarti Verma','आरती वर्मा')}</b><small>${tr('with Squad Akshar · Aliganj','स्क्वॉड अक्षर के साथ · अलीगंज')}</small></div></div>${impactCard(S.posted)}
+    <div class="caption ${S.draft==='typing'?'cursor':''}" id="draftText">${S.draft==='done'?L(TEXT.caption):''}</div></div>`;
+  return `<div class="pad">
+   <div class="title"><h2>${tr('Tell your story','अपनी कहानी बताएँ')}</h2><p>${tr('Answer three quick questions. AI writes the post in your words.','तीन छोटे सवालों के जवाब दें। AI आपके शब्दों में पोस्ट लिखेगा।')}</p></div>
+   ${S.draft==='none'?`<div class="card">${qs.map((q,i)=>`<div class="q"><label for="q${i}">${q[0]}</label><textarea id="q${i}" rows="2">${q[1]}</textarea></div>`).join('')}</div>
+    <button class="cta ink" data-act="draft">${ic('spark',18)}${tr('Draft my post with AI','AI से मेरी पोस्ट बनाएँ')}</button>`
+   :`<span class="ai-badge" style="align-self:flex-start">${ic('spark',12)}${S.draft==='typing'?tr('Writing in your voice…','आपकी आवाज़ में लिख रहा है…'):tr('Draft ready. Edit anything before posting.','ड्राफ़्ट तैयार। पोस्ट से पहले कुछ भी बदलें।')}</span>${post}
+    ${S.posted?`<div class="card"><div class="kick">${tr('Verification','सत्यापन')}</div><div class="trail">
+      <div><span class="tick">${ic('check',13,2.6)}</span>${tr('QR + GPS check-in at 9:04 AM','सुबह 9:04 पर QR + GPS चेक-इन')}</div>
+      <div><span class="tick">${ic('check',13,2.6)}</span>${tr('Peers confirmed: Sana, Mohit','साथियों ने पुष्टि की: सना, मोहित')}</div>
+      <div><span class="tick ${S.verified?'':'wait'}">${ic(S.verified?'check':'clock',13,2.6)}</span>${S.verified?tr('Rakesh confirmed your role and 4 hours','राकेश ने आपकी भूमिका और 4 घंटे की पुष्टि की'):tr('Waiting for Rakesh to confirm role and hours','राकेश की पुष्टि का इंतज़ार')}</div></div></div>
+      ${S.verified?`<button class="cta" data-act="nav" data-v="portfolio">${tr('See it in your portfolio','पोर्टफ़ोलियो में देखें')}${ic('arrow',18,2.4)}</button>`:`<button class="cta ink" data-act="asrakesh">${tr('Switch to Rakesh to verify','पुष्टि के लिए राकेश पर जाएँ')}${ic('arrow',18,2.4)}</button>`}`
+     :S.draft==='done'?`<div class="note">${ic('shield',16)}<span>${tr('Safety check passed: no children’s faces in the photo, no personal details.','सुरक्षा जाँच पास: फ़ोटो में बच्चों के चेहरे नहीं, कोई निजी जानकारी नहीं।')}</span></div><button class="cta" data-act="post">${ic('check',18,2.4)}${tr('Approve and post','मंज़ूर करें और पोस्ट करें')}</button>`:''}`}
+  </div>`;
+}
+function portfolioHTML(){
+  const hrs=S.verified?4:0;
+  return `<div class="pad">
+   <div style="display:flex;gap:12px;align-items:center">${av('AV','lg')}<div><h2 style="font-size:22px;font-weight:800">${tr('Aarti Verma','आरती वर्मा')}</h2><p class="mini">${tr('B.Des, 2nd year · Lucknow','बी.डेस, दूसरा वर्ष · लखनऊ')}</p></div><span class="spacer"></span><button class="sbtn" data-act="logout">${tr('Log out','लॉग आउट')}</button></div>
+   <div class="grid3"><div class="stat"><b>${hrs}</b><small>${tr('verified hours','सत्यापित घंटे')}</small></div><div class="stat"><b>${S.posted?1:0}</b><small>${tr('projects','प्रोजेक्ट')}</small></div><div class="stat"><b>${S.friendJoined?2:0}</b><small>${tr('friends recruited','दोस्त जोड़े')}</small></div></div>
+   ${S.posted?`<div class="kick">${tr('Timeline','टाइमलाइन')}</div>
+    <div class="post"><div class="post-head">${av('RK','sm')}<div><b>${tr('Poster designer · Saturday Reading Drive','पोस्टर डिज़ाइनर · शनिवार रीडिंग ड्राइव')}</b><small>${tr('Akshar Seva Trust · 7 Dec 2026','अक्षर सेवा ट्रस्ट · 7 दिसंबर 2026')}</small></div></div>${impactCard(true)}
+     <div class="caption" style="display:flex;flex-direction:column;gap:8px">
+      <div class="skills">${[tr('Graphic design','ग्राफ़िक डिज़ाइन'),tr('Bilingual signage','द्विभाषी साइनेज'),tr('Teamwork','टीमवर्क')].map(s=>`<span class="pill info">${s}</span>`).join('')}</div>
+      ${S.verified?`<p style="font-size:13.5px"><b>${tr('Organiser endorsement:','आयोजक की टिप्पणी:')}</b> ${tr('“Aarti’s posters made the reading corner work. The kids kept pointing at the letters.” — Rakesh Mishra','“आरती के पोस्टरों से रीडिंग कॉर्नर जीवंत हो गया। बच्चे बार-बार अक्षरों की ओर इशारा करते रहे।” — राकेश मिश्रा')}</p>`:`<p class="mini">${tr('Waiting for the organiser’s confirmation.','आयोजक की पुष्टि का इंतज़ार।')}</p>`}</div></div>`
+   :`<div class="card" style="align-items:center;text-align:center;padding:24px">${ic('award',32,1.6)}<b>${tr('Your first verified entry will appear here','आपकी पहली सत्यापित एंट्री यहाँ दिखेगी')}</b><p class="mini">${tr('Join, check in and post your story after the event.','जुड़ें, चेक-इन करें और कार्यक्रम के बाद कहानी पोस्ट करें।')}</p></div>`}
+   <div class="card"><div class="kick">${tr('Share with colleges and employers','कॉलेज और कंपनियों से साझा करें')}</div>
+    <div class="linkrow"><code id="plink">upsankalp.in/p/aarti-verma</code><button class="sbtn" data-act="copy">${ic('link',14)}</button></div>
+    <p class="mini">${tr('Every entry links to its check-in, organiser and peer confirmations, so anyone can trust it.','हर एंट्री अपने चेक-इन, आयोजक और साथियों की पुष्टि से जुड़ी है, इसलिए कोई भी भरोसा कर सकता है।')}</p></div>
+   ${S.posted?`<button class="cta ghost" data-act="friend">${tr('See how friends see your story','देखें दोस्तों को आपकी कहानी कैसी दिखती है')}${ic('arrow',18,2.4)}</button>`:''}
+  </div>`;
+}
+function friendHTML(){
+  return `<div class="pad">
+   <div class="banner">${ic('users',18)}<span style="flex:1">${tr('You’re viewing Neha’s feed. Neha is Aarti’s classmate.','आप नेहा की फ़ीड देख रहे हैं। नेहा आरती की सहपाठी है।')}</span><button class="sbtn" data-act="backaarti">${tr('Back','वापस')}</button></div>
+   <div class="post"><div class="post-head">${av('AV','sm')}<div style="flex:1"><b>${tr('Aarti Verma','आरती वर्मा')}</b><small>${tr('Your classmate · 2 h ago','आपकी सहपाठी · 2 घंटे पहले')}</small></div></div>${impactCard(true)}
+    <div class="caption">${L(TEXT.caption)}</div>
+    <div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px">
+     <div class="why" style="background:var(--surface-2);color:var(--ink)">${ic('spark',16)}<span><b style="color:var(--marigold-text)">${tr('Next drive: ','अगली ड्राइव: ')}</b>${tr('Sat 14 Dec, 9 AM · Aliganj · 6 spots left','शनि 14 दिसंबर, सुबह 9 · अलीगंज · 6 जगह बाकी')}</span></div>
+     ${S.friendJoined?`<button class="join done" style="border:1px solid var(--line)">${ic('check',20,2.4)}${tr('Neha joined the next drive','नेहा अगली ड्राइव से जुड़ गई')}</button>`:`<button class="join" data-act="friendjoin">${tr('Join the next drive with Aarti','आरती के साथ अगली ड्राइव में जुड़ें')}${ic('arrow',20,2.4)}</button>`}
+    </div></div>
+   <div class="card"><div class="kick">${tr('The content loop','कंटेंट का चक्र')}</div>
+    <div class="loop">${[['home',tr('Discover','खोज')],['users',tr('Join','जुड़ना')],['shield',tr('Verify','पुष्टि')],['share',tr('Recruit','नए साथी')]].map((x,i)=>`<div class="${i===3?'on':''}">${ic(x[0],18)}${x[1]}</div>`).join('')}</div>
+    <p class="mini">${S.friendJoined?tr('Aarti’s one post brought 2 friends to the next drive. That is a viral coefficient of 2.0, with no new marketing spend.','आरती की एक पोस्ट से 2 दोस्त अगली ड्राइव से जुड़े। यानी वायरल गुणांक 2.0, बिना किसी नए मार्केटिंग ख़र्च के।'):tr('A verified story is also an ad for the next project. Each loop costs less than the last.','सत्यापित कहानी अगले प्रोजेक्ट का विज्ञापन भी है। हर चक्र पिछले से सस्ता पड़ता है।')}</p></div>
+  </div>`;
+}
+
+function createHTML(){
+  const steps=[tr('Transcribing the voice note','वॉइस नोट को लिखा जा रहा है'),tr('Finding roles, slots and time','भूमिकाएँ, जगहें और समय निकाले जा रहे हैं'),tr('Writing the caption and cover','कैप्शन और कवर बन रहा है'),tr('Safety check: consent and children’s faces','सुरक्षा जाँच: सहमति और बच्चों के चेहरे')];
+  const secs=String(Math.min(S.recT,30)).padStart(2,'0');
+  return `<div class="pad">
+   <div class="title"><h2>${tr('Post a project','प्रोजेक्ट पोस्ट करें')}</h2><p>${tr('Just say what you need. AI does the rest.','बस बताइए क्या चाहिए। बाक़ी AI करेगा।')}</p></div>
+   <div class="rec">
+    <button class="micbtn ${S.rec==='recording'?'live':''}" data-act="record" aria-label="${tr('Record voice note','वॉइस नोट रिकॉर्ड करें')}">${ic(S.rec==='recording'?'x':'mic',34,2)}</button>
+    ${S.rec==='recording'?`<div class="wave">${Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*73)%900}ms"></i>`).join('')}</div><b style="font-variant-numeric:tabular-nums" id="recTime">0:${secs}</b><small class="mini">${tr('Tap to stop','रोकने के लिए टैप करें')}</small>`
+     :S.rec==='done'?`<span class="pill ok">${ic('check',12,2.6)}${tr('Voice note · 0:28','वॉइस नोट · 0:28')}</span>`
+     :`<b>${tr('Tap and speak, in Hindi or English','टैप करें और बोलें, हिंदी या अंग्रेज़ी में')}</b><small class="mini">${tr('Or upload a few photos instead','या कुछ फ़ोटो अपलोड करें')}</small>`}
+   </div>
+   ${S.rec==='done'?`<div class="card"><div class="kick">${tr('What you said','आपने क्या कहा')}</div><div class="transcript">${L(TEXT.voice)}</div></div>`:''}
+   ${S.rec==='done'&&S.gen==='idle'?`<button class="cta ink" data-act="gen">${ic('spark',18)}${tr('Turn it into a reel','इसे रील में बदलें')}</button>`:''}
+   ${S.gen==='working'?`<div class="card"><span class="ai-badge" style="align-self:flex-start">${ic('spark',12)}AI</span><div class="gensteps">${steps.map((s,i)=>`<div class="${i<=S.genStep?'on':''}">${i<S.genStep?`<span class="tick">${ic('check',12,2.6)}</span>`:i===S.genStep?'<span class="spin"></span>':'<span class="tick" style="background:var(--surface-3);color:transparent"></span>'}${s}</div>`).join('')}</div></div>`:''}
+   ${S.gen==='done'?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="ai-badge">${ic('spark',12)}${tr('Generated in 6 seconds','6 सेकंड में बना')}</span><span class="pill ok">${ic('shield',12,2.2)}${tr('Safety passed','सुरक्षा पास')}</span></div>
+     <div class="mini-reel"><div class="thumb c-edu">${art('edu')}<span>${tr('Saturday Reading Drive','शनिवार रीडिंग ड्राइव')}</span></div>
+      <div class="kv"><div><small>${tr('Title','शीर्षक')}</small>${tr('Saturday Reading Drive','शनिवार रीडिंग ड्राइव')}</div><div><small>${tr('When','कब')}</small>${tr('Sat 7 Dec · 9 AM–1 PM','शनि 7 दिसंबर · सुबह 9–1')}</div><div><small>${tr('Where','कहाँ')}</small>${tr('Aliganj Community Centre','अलीगंज सामुदायिक केंद्र')}</div><div><small>${tr('Caption','कैप्शन')}</small>${tr('“60 kids, 40 new books, one Saturday. Help us build a reading corner in Aliganj.”','“60 बच्चे, 40 नई किताबें, एक शनिवार। अलीगंज में रीडिंग कॉर्नर बनाने में मदद करें।”')}</div></div></div>
+     <div><div class="kick" style="margin-bottom:6px">${tr('Roles found · 8 volunteers in 2 squads','मिली भूमिकाएँ · 2 टीमों में 8 वॉलंटियर')}</div><div class="rolechips">
+      <span class="rc"><b>×4</b> ${tr('Reading volunteers','पढ़ाने वाले')}</span><span class="rc"><b>×1</b> ${tr('Poster designer','पोस्टर डिज़ाइनर')}</span><span class="rc"><b>×2</b> ${tr('Logistics','लॉजिस्टिक्स')}</span><span class="rc"><b>×1</b> ${tr('Photographer','फ़ोटोग्राफ़र')}</span></div></div>
+     <div class="note">${ic('users',16)}<span>${tr('Tip: we’ll invite 10 people for 8 spots, because first-time drives here see about 20% no-shows.','सुझाव: 8 जगहों के लिए हम 10 लोगों को बुलाएँगे, क्योंकि यहाँ पहली ड्राइव में लगभग 20% लोग नहीं आते।')}</span></div></div>
+     ${S.published?`<button class="cta ghost" data-act="nav" data-v="dash">${ic('check',18,2.4)}${tr('Published · Open dashboard','प्रकाशित · डैशबोर्ड खोलें')}</button>`:`<button class="cta" data-act="publish">${tr('Publish with Join button','Join बटन के साथ प्रकाशित करें')}${ic('send',18,2.2)}</button>`}`:''}
+  </div>`;
+}
+function dashHTML(){
+  const risk=[['AV',tr('Aarti Verma','आरती वर्मा'),tr('New, but squad confirmed and reminder read','नई, पर टीम पक्की और रिमाइंडर पढ़ा'),12,'ok'],['KS',tr('Kabir Singh','कबीर सिंह'),tr('Came to 3 of 3','3 में से 3 बार आए'),6,'ok'],['VK',tr('Vikas Kumar','विकास कुमार'),tr('Missed 2 of the last 5','पिछली 5 में से 2 बार नहीं आए'),41,'bad']];
+  const ver=[['AV',tr('Aarti Verma','आरती वर्मा'),tr('Poster designer · 4 h · in 9:04','पोस्टर डिज़ाइनर · 4 घंटे · 9:04 पर आईं'),S.verified?'ok':'pending'],['SR',tr('Sana Rizvi','सना रिज़वी'),tr('Teaching lead · 4 h','टीचिंग लीड · 4 घंटे'),'ok'],['MY',tr('Mohit Yadav','मोहित यादव'),tr('Logistics · 4.5 h','लॉजिस्टिक्स · 4.5 घंटे'),'ok'],['VK',tr('Vikas Kumar','विकास कुमार'),tr('Claimed 14 h for a 4-hour event','4 घंटे के कार्यक्रम के लिए 14 घंटे का दावा'),'flag']];
+  return `<div class="pad">
+   <div class="title"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="kick">${tr('Akshar Seva Trust','अक्षर सेवा ट्रस्ट')}</div><button class="sbtn" data-act="logout">${tr('Log out','लॉग आउट')}</button></div><h2>${tr('Saturday Reading Drive','शनिवार रीडिंग ड्राइव')}</h2><p>${tr('Sat 7 Dec · Aliganj · 2 squads','शनि 7 दिसंबर · अलीगंज · 2 टीमें')}</p></div>
+   <div class="grid3"><div class="stat"><b>10/8</b><small>${tr('joined vs spots','जुड़े / जगहें')}</small></div><div class="stat"><b>9</b><small>${tr('expected to show','आने की संभावना')}</small></div><div class="stat"><b>4/4</b><small>${tr('roles covered','भूमिकाएँ पूरी')}</small></div></div>
+   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4>${tr('No-show risk','न आने का जोखिम')}</h4><span class="ai-badge">${ic('spark',12)}${tr('Predicted','अनुमान')}</span></div>
+    <div class="list">${risk.map(r=>`<div class="li">${av(r[0],'sm')}<div class="grow"><b>${r[1]}</b><small>${r[2]}</small></div><span class="pill ${r[4]}">${r[3]}%</span></div>`).join('')}</div>
+    ${S.nudged?`<div class="note">${ic('check',16)}<span>${tr('Buddy nudge sent. Mohit will call Vikas on Friday evening.','बडी नज़ भेजा गया। मोहित शुक्रवार शाम विकास को फ़ोन करेंगे।')}</span></div>`:`<button class="sbtn" style="align-self:flex-start" data-act="nudge">${ic('bell',14)} ${tr('Send Vikas a buddy nudge','विकास को बडी नज़ भेजें')}</button>`}</div>
+   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4>${tr('Verify contributions','योगदान की पुष्टि करें')}</h4><span class="mini">${tr('after the event','कार्यक्रम के बाद')}</span></div>
+    <div class="list">${ver.map(v=>`<div class="li">${av(v[0],'sm')}<div class="grow"><b>${v[1]}</b><small>${v[2]}</small></div>${
+      v[3]==='ok'?`<span class="pill ok">${ic('check',11,2.8)}${tr('Verified','सत्यापित')}</span>`
+      :v[3]==='pending'?`<button class="sbtn go" data-act="verify">${tr('Verify','पुष्टि करें')}</button>`
+      :S.flagged?`<span class="pill warn">${tr('Set to 4 h','4 घंटे किया')}</span>`:`<button class="sbtn" data-act="flag" style="color:var(--rose)">${ic('alert',13)}</button>`}</div>`).join('')}</div>
+    ${S.flagged?'':`<div class="note" style="background:var(--rose-soft);color:var(--rose)">${ic('alert',16)}<span>${tr('Flagged automatically: claimed hours are longer than the event. Tap the alert to correct it to 4 hours.','अपने-आप फ़्लैग: दावा किए गए घंटे कार्यक्रम से ज़्यादा हैं। 4 घंटे करने के लिए अलर्ट पर टैप करें।')}</span></div>`}</div>
+   <div class="card"><h4>${tr('Impact report for funders','फ़ंडर्स के लिए इम्पैक्ट रिपोर्ट')}</h4>
+    <div class="grid2"><div class="stat" style="background:var(--surface)"><b>60</b><small>${tr('children reached','बच्चों तक पहुँचे')}</small></div><div class="stat" style="background:var(--surface)"><b>${S.verified?36:32}</b><small>${tr('verified volunteer hours','सत्यापित सेवा घंटे')}</small></div><div class="stat" style="background:var(--surface)"><b>40</b><small>${tr('books distributed','किताबें बाँटी')}</small></div><div class="stat" style="background:var(--surface)"><b>7</b><small>${tr('stories posted','कहानियाँ पोस्ट हुईं')}</small></div></div>
+    <p class="mini">${tr('Every number links back to check-ins and confirmations, ready for CSR reporting.','हर आँकड़ा चेक-इन और पुष्टि से जुड़ा है, CSR रिपोर्टिंग के लिए तैयार।')}</p></div>
+   ${S.verified?`<button class="cta" data-act="asaarti">${tr('Switch to Aarti’s portfolio','आरती के पोर्टफ़ोलियो पर जाएँ')}${ic('arrow',18,2.4)}</button>`:''}
+  </div>`;
+}
+
+function screenHTML(){
+  return ({login:loginHTML,feed:feedHTML,squad:squadHTML,checkin:checkinHTML,story:storyHTML,portfolio:portfolioHTML,friend:friendHTML,create:createHTML,dash:dashHTML})[S.screen]();
+}
+let lastScreen=null;
+function renderPhone(){
+  const ph=document.getElementById('phone');
+  const old=document.getElementById('content');const keep=old&&lastScreen===S.screen?old.scrollTop:0;
+  ph.innerHTML=statusBar()+appBar()+`<main class="content ${S.screen==='feed'?'snap':''}" id="content">${screenHTML()}</main>`+tabBar()
+    +(S.sheet?joinSheet():'')+(S.story?storyOverlay():'')+(S.toast?`<div class="toast" role="status">${ic('check',18,2.4)}<span>${S.toast}</span></div>`:'');
+  document.getElementById('content').scrollTop=keep;lastScreen=S.screen;document.getElementById('tips').innerHTML=tipsHTML();
+}
+function render(){document.documentElement.lang=S.lang==='hi'?'hi':'en';document.getElementById('page').innerHTML=pageHTML();renderPhone()}
+let toastT;function toast(m){S.toast=m;clearTimeout(toastT);renderPhone();toastT=setTimeout(()=>{S.toast=null;renderPhone()},2600)}
+
+function settle(){clearTimers();if(S.otp==='sent'){S.otp='filled';S.otpN=4}if(S.rec==='recording')S.rec='done';if(S.gen==='working')S.gen='done';if(S.draft==='typing')S.draft='done';S.scanning=false}
+function go(role,screen){settle();S.role=role;S.screen=screen;S.sheet=null;S.story=null;lastScreen=null;render()}
+const SCREEN_STEP={create:1,feed:2,squad:4,checkin:5,story:6,dash:7,portfolio:8,friend:9};
+
+function runGen(){S.gen='working';S.genStep=0;renderPhone();every(()=>{S.genStep++;if(S.genStep>=4){clearTimers();S.gen='done'}renderPhone()},750)}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,v=el.dataset.v;
+  if(a==='closesheet'){if(e.target===el){S.sheet=null;renderPhone()}return}
+  switch(a){
+   case 'lang':settle();S.lang=S.lang==='en'?'hi':'en';render();break;
+   case 'setlang':settle();S.lang=v;render();break;
+   case 'me':go(S.role,S.role==='org'?'dash':'portfolio');break;
+   case 'scrollto':document.getElementById(v).scrollIntoView({behavior:'smooth',block:'start'});break;
+   case 'otp':S.otp='sent';S.otpN=0;renderPhone();later(()=>{every(()=>{S.otpN++;if(S.otpN>=4){clearTimers();S.otp='filled'}renderPhone()},240)},700);break;
+   case 'login':settle();Object.assign(S,{loggedIn:true,role:'vol',screen:'feed'});lastScreen=null;render();toast(tr('Namaste, Aarti! Your feed is ready.','नमस्ते आरती! आपकी फ़ीड तैयार है।'));break;
+   case 'loginorg':settle();Object.assign(S,{loggedIn:true,role:'org',screen:'create'});lastScreen=null;render();break;
+   case 'logout':settle();Object.assign(S,{loggedIn:false,role:'vol',screen:'login',otp:'none',otpN:0,sheet:null,story:null});lastScreen=null;render();break;
+   case 'reset':{settle();const lang=S.lang;Object.assign(S,JSON.parse(JSON.stringify(INIT)),{lang});lastScreen=null;render();break}
+   case 'nav':settle();S.screen=v;S.sheet=null;if(SCREEN_STEP[v]!=null)S.step=SCREEN_STEP[v];lastScreen=null;render();break;
+   case 'openjoin':S.sheet=v;S.pick=v==='p1'?'poster':'gen';if(v==='p1')S.step=3;render();break;
+   case 'pick':S.pick=v;renderPhone();break;
+   case 'confirmjoin':{const id=S.sheet;S.sheet=null;
+     if(id==='p1'){S.joined=true;toast(tr('You’re in! Building your squad…','आप जुड़ गईं! आपकी टीम बन रही है…'));later(()=>{S.screen='squad';S.step=4;lastScreen=null;render()},1100)}
+     else{S.others.push(id);toast(tr('Joined. Your squad details will arrive soon.','जुड़ गईं। टीम की जानकारी जल्द आएगी।'))}
+     break}
+   case 'story':S.story=v;renderPhone();break;
+   case 'closestory':S.story=null;renderPhone();break;
+   case 'storyjoin':S.story=null;toast(tr('Joined. Directions sent to your WhatsApp.','जुड़ गईं। रास्ता आपके WhatsApp पर भेजा गया।'));break;
+   case 'scan':S.scanning=true;renderPhone();later(()=>{S.scanning=false;S.checkedIn=true;renderPhone()},1500);break;
+   case 'draft':{S.draft='typing';renderPhone();const full=L(TEXT.caption);let n=0;
+     every(()=>{n+=3;const t=document.getElementById('draftText');if(t)t.textContent=full.slice(0,n);if(n>=full.length){clearTimers();S.draft='done';renderPhone()}},28);break}
+   case 'post':S.posted=true;toast(tr('Posted. Waiting for Rakesh to verify.','पोस्ट हो गई। राकेश की पुष्टि का इंतज़ार।'));break;
+   case 'asrakesh':go('org','dash');S.step=7;render();break;
+   case 'asaarti':go('vol','portfolio');S.step=8;render();break;
+   case 'verify':S.verified=true;S.posted=true;S.draft='done';S.checkedIn=true;S.joined=true;toast(tr('Aarti’s post now carries the Verified stamp.','आरती की पोस्ट पर अब सत्यापित मुहर है।'));break;
+   case 'flag':S.flagged=true;toast(tr('Vikas’s hours corrected to 4. He has been notified.','विकास के घंटे 4 किए गए। उन्हें सूचित किया गया।'));break;
+   case 'nudge':S.nudged=true;renderPhone();break;
+   case 'friend':go('vol','friend');S.step=9;render();break;
+   case 'backaarti':go('vol','portfolio');break;
+   case 'friendjoin':S.friendJoined=true;toast(tr('Neha joined. Aarti’s story has now recruited 2 friends.','नेहा जुड़ गई। आरती की कहानी से अब 2 दोस्त जुड़े।'));break;
+   case 'publish':S.published=true;toast(tr('Published. Shown to 1,840 matched students nearby.','प्रकाशित। आसपास के 1,840 मैच हुए छात्रों को दिखाया गया।'));later(()=>{S.role='vol';S.screen='feed';lastScreen=null;render()},1600);break;
+   case 'record':
+     if(S.rec==='recording'){settle();renderPhone();break}
+     S.rec='recording';S.recT=0;S.gen='idle';renderPhone();
+     every(()=>{S.recT++;const t=document.getElementById('recTime');if(t)t.textContent='0:'+String(Math.min(S.recT,30)).padStart(2,'0');if(S.recT>=5){clearTimers();S.rec='done';renderPhone()}},700);break;
+   case 'gen':runGen();break;
+   case 'copy':{const txt='upsankalp.in/p/aarti-verma';const done=()=>toast(tr('Link copied','लिंक कॉपी हुआ'));
+     try{navigator.clipboard.writeText(txt).then(done,()=>{selectLink();done()})}catch(_){selectLink();done()}break}
+  }
+});
+function selectLink(){const c=document.getElementById('plink');if(!c)return;const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+const INIT=JSON.parse(JSON.stringify(S));render();
+</script>
+
+</body>
+</html>
